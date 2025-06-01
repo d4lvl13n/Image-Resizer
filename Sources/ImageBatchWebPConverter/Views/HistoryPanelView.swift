@@ -40,11 +40,13 @@ struct HistoryPanelView: View {
         .padding(16)
         .frame(width: 320)
         .background(
-            if #available(macOS 12.0, *) {
-                .ultraThinMaterial
-            } else {
-                Color(NSColor.windowBackgroundColor)
-            }, in: RoundedRectangle(cornerRadius: 16)
+            RoundedRectangle(cornerRadius: 16).fill(
+                if #available(macOS 12.0, *) {
+                    .ultraThinMaterial
+                } else {
+                    Color(NSColor.windowBackgroundColor)
+                }
+            )
         )
     }
     

@@ -86,11 +86,13 @@ struct HeroInterfaceView: View {
         }
         .frame(width: 120, height: 100)
         .background(
-            if #available(macOS 12.0, *) {
-                .regularMaterial
-            } else {
-                Color(NSColor.controlBackgroundColor)
-            }, in: RoundedRectangle(cornerRadius: 12)
+            RoundedRectangle(cornerRadius: 12).fill(
+                if #available(macOS 12.0, *) {
+                    .regularMaterial
+                } else {
+                    Color(NSColor.controlBackgroundColor)
+                }
+            )
         )
     }
     

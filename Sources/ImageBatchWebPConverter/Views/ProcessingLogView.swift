@@ -25,11 +25,13 @@ struct ProcessingLogView: View {
             .frame(maxHeight: 120)
             .padding(12)
             .background(
-                if #available(macOS 12.0, *) {
-                    .regularMaterial
-                } else {
-                    Color(NSColor.controlBackgroundColor)
-                }, in: RoundedRectangle(cornerRadius: 8)
+                RoundedRectangle(cornerRadius: 8).fill(
+                    if #available(macOS 12.0, *) {
+                        .regularMaterial
+                    } else {
+                        Color(NSColor.controlBackgroundColor)
+                    }
+                )
             )
         }
     }

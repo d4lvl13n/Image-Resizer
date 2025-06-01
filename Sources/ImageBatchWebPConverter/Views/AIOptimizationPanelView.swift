@@ -48,11 +48,13 @@ struct AIOptimizationPanelView: View {
                         .padding(.horizontal, 12)
                         .padding(.vertical, 6)
                         .background(
-                            if #available(macOS 12.0, *) {
-                                .regularMaterial
-                            } else {
-                                Color(NSColor.controlBackgroundColor)
-                            }, in: Capsule()
+                            Capsule().fill(
+                                if #available(macOS 12.0, *) {
+                                    .regularMaterial
+                                } else {
+                                    Color(NSColor.controlBackgroundColor)
+                                }
+                            )
                         )
                 }
                 .menuStyle(.borderlessButton)
@@ -93,11 +95,13 @@ struct AIOptimizationPanelView: View {
         }
         .padding(20)
         .background(
-            if #available(macOS 12.0, *) {
-                .regularMaterial
-            } else {
-                Color(NSColor.controlBackgroundColor)
-            }, in: RoundedRectangle(cornerRadius: 16)
+            RoundedRectangle(cornerRadius: 16).fill(
+                if #available(macOS 12.0, *) {
+                    .regularMaterial
+                } else {
+                    Color(NSColor.controlBackgroundColor)
+                }
+            )
         )
     }
 }
