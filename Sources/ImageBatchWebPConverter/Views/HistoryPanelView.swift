@@ -40,13 +40,7 @@ struct HistoryPanelView: View {
         .padding(16)
         .frame(width: 320)
         .background(
-            RoundedRectangle(cornerRadius: 16).fill(
-                if #available(macOS 12.0, *) {
-                    .ultraThinMaterial
-                } else {
-                    Color(NSColor.windowBackgroundColor)
-                }
-            )
+            RoundedRectangle(cornerRadius: 16).fill(historyMaterial)
         )
     }
     
@@ -72,6 +66,14 @@ struct HistoryPanelView: View {
             withAnimation(.easeInOut(duration: 0.2)) {
                 hoveredCard = isHovered ? "history-\(index)" : nil
             }
+        }
+    }
+    
+    private var historyMaterial: AnyShapeStyle {
+        if #available(macOS 12.0, *) {
+            return AnyShapeStyle(Material.ultraThinMaterial)
+        } else {
+            return AnyShapeStyle(Color(NSColor.windowBackgroundColor))
         }
     }
 }

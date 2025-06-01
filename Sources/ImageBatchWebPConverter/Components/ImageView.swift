@@ -32,20 +32,14 @@ public struct ImageView: View {
                     .padding(.vertical, 6)
                     .background {
                         if #available(macOS 12.0, *) {
-                            Capsule().fill(.regularMaterial)
+                            Capsule().fill(Material.regularMaterial)
                         } else {
                             Capsule().fill(Color(NSColor.controlBackgroundColor))
                         }
                     }
             }
             .padding(16)
-            .background {
-                if #available(macOS 12.0, *) {
-                    Rectangle().fill(.ultraThinMaterial)
-                } else {
-                    Rectangle().fill(Color(NSColor.windowBackgroundColor))
-                }
-            }
+            .background(headerMaterial)
             
             // Image container
             GeometryReader { geometry in
@@ -59,14 +53,24 @@ public struct ImageView: View {
                         )
                         .clipShape(RoundedRectangle(cornerRadius: 8))
                 }
-                .background {
-                    if #available(macOS 12.0, *) {
-                        Rectangle().fill(.regularMaterial)
-                    } else {
-                        Rectangle().fill(Color(NSColor.controlBackgroundColor))
-                    }
-                }
+                .background(containerMaterial)
             }
+        }
+    }
+    
+    private var headerMaterial: AnyShapeStyle {
+        if #available(macOS 12.0, *) {
+            return AnyShapeStyle(Material.ultraThinMaterial)
+        } else {
+            return AnyShapeStyle(Color(NSColor.windowBackgroundColor))
+        }
+    }
+    
+    private var containerMaterial: AnyShapeStyle {
+        if #available(macOS 12.0, *) {
+            return AnyShapeStyle(Material.regularMaterial)
+        } else {
+            return AnyShapeStyle(Color(NSColor.controlBackgroundColor))
         }
     }
 } 

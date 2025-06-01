@@ -11,13 +11,7 @@ struct DragDropView: View {
         ZStack {
             // Background with glass morphism
             RoundedRectangle(cornerRadius: 24)
-                .fill(
-                    if #available(macOS 12.0, *) {
-                        .ultraThinMaterial
-                    } else {
-                        Color(NSColor.controlBackgroundColor)
-                    }
-                )
+                .fill(dropZoneMaterial)
                 .overlay(
                     RoundedRectangle(cornerRadius: 24)
                         .strokeBorder(
@@ -208,7 +202,7 @@ struct DragDropView: View {
     }
     
     private func isImageFile(_ url: URL) -> Bool {
-        let imageExtensions = ["jpg", "jpeg", "png", "bmp", "tif", "tiff", "heic", "webp"]
+        let imageExtensions = ["jpg", "jpeg", "png", "bmp", "tif", "tiff", "heic"]
         return imageExtensions.contains(url.pathExtension.lowercased())
     }
     
@@ -217,7 +211,7 @@ struct DragDropView: View {
         panel.canChooseDirectories = false
         panel.canChooseFiles = true
         panel.allowsMultipleSelection = true
-        panel.allowedContentTypes = [.jpeg, .png, .bmp, .tiff, .heic, .webp]
+        panel.allowedContentTypes = [.jpeg, .png, .bmp, .tiff, .heic]
         panel.message = "Select image files to convert to WebP format"
         panel.prompt = "Select"
         panel.title = "Choose Images"
@@ -241,7 +235,7 @@ struct DragDropView: View {
                     DispatchQueue.main.async {
                         let alert = NSAlert()
                         alert.messageText = "No valid image files selected"
-                        alert.informativeText = "Please select image files (JPEG, PNG, BMP, TIFF, HEIC, or WebP)."
+                        alert.informativeText = "Please select image files (JPEG, PNG, BMP, TIFF, HEIC)."
                         alert.alertStyle = .warning
                         alert.runModal()
                     }
@@ -290,6 +284,14 @@ struct DragDropView: View {
                     self.inputFolder = selectedFolder
                 }
             }
+        }
+    }
+    
+    private var dropZoneMaterial: AnyShapeStyle {
+        if #available(macOS 12.0, *) {
+            return AnyShapeStyle(Material.ultraThinMaterial)
+        } else {
+            return AnyShapeStyle(Color(NSColor.controlBackgroundColor))
         }
     }
 } 

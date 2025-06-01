@@ -30,13 +30,7 @@ struct ActionAreaView: View {
         .background {
             if isConverting {
                 RoundedRectangle(cornerRadius: 16)
-                    .fill(
-                        if #available(macOS 12.0, *) {
-                            .regularMaterial
-                        } else {
-                            Color(NSColor.controlBackgroundColor)
-                        }
-                    )
+                    .fill(buttonMaterial)
             } else {
                 RoundedRectangle(cornerRadius: 16)
                     .fill(LinearGradient(colors: [.blue, .blue.opacity(0.8)], startPoint: .topLeading, endPoint: .bottomTrailing))
@@ -47,6 +41,14 @@ struct ActionAreaView: View {
         .buttonStyle(.plain)
         .scaleEffect(isConverting ? 0.98 : 1.0)
         .animation(.easeInOut(duration: 0.1), value: isConverting)
+    }
+    
+    private var buttonMaterial: AnyShapeStyle {
+        if #available(macOS 12.0, *) {
+            return AnyShapeStyle(Material.regularMaterial)
+        } else {
+            return AnyShapeStyle(Color(NSColor.controlBackgroundColor))
+        }
     }
 }
 

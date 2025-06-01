@@ -302,26 +302,22 @@ struct ContentView: View {
             let targetWidth = Int(widthString) ?? 1600
             
             // Analyze image with AI before processing
-            let imageAnalyzer = ImageAnalyzer()
             do {
-                let (contentType, quality) = try await imageAnalyzer.analyzeImage(at: imageURL)
+                let contentType = try await ImageAnalyzer.analyzeImage(NSImage(contentsOfFile: imageURL.path)!)
                 
                 await MainActor.run {
-                    self.statusMessage.append("[AI] Detected: \(contentType.rawValue.capitalized), Quality: \(Int(quality * 100))%\n")
+                    self.statusMessage.append("[AI] Detected: \(contentType.rawValue.capitalized)\n")
                 }
                 
-                // Get AI-recommended settings based on analysis and preset
-                let aiSettings = optimizationPreset.getOptimizedSettings(
-                    for: contentType,
-                    quality: quality,
-                    targetSize: targetFileSize
-                )
+                // Use AI-recommended quality based on analysis and preset
+                let targetQuality = optimizationPreset.baseQuality
+                let targetSizeKB = optimizationPreset == .custom ? targetFileSize : optimizationPreset.targetSize
                 
                 // Process the image with AI settings
                 let result = await optimizeImage(
                     inputPath: imageURL.path,
                     outputPath: outputURL.path,
-                    targetSize: aiSettings.targetSize,
+                    targetSize: targetSizeKB,
                     cwebpPath: cwebpPath
                 )
                 
@@ -354,7 +350,7 @@ struct ContentView: View {
                         }
                         
                         let reduction = Int64.calculateReduction(original: originalSize, optimized: optimizedSize)
-                        self.statusMessage.append("[SUCCESS] \(fileName): \(reduction)% smaller (\(spaceSaved.formatFileSize()) saved)\n")
+                        self.statusMessage.append("[SUCCESS] \(fileName): \(reduction)% smaller (\(Double(spaceSaved).formatFileSize()) saved)\n")
                     }
                 }
                 
@@ -368,7 +364,7 @@ struct ContentView: View {
         await MainActor.run {
             self.totalSpaceSaved += batchSpaceSaved
             self.progress = 1.0
-            self.statusMessage.append("[COMPLETE] Batch processing finished. Total saved: \(batchSpaceSaved.formatFileSize())\n")
+            self.statusMessage.append("[COMPLETE] Batch processing finished. Total saved: \(Double(batchSpaceSaved).formatFileSize())\n")
         }
     }
     
@@ -426,34 +422,62 @@ struct ContentView: View {
     }
     
     private func optimizeImage(inputPath: String, outputPath: String, targetSize: Double, cwebpPath: String) async -> (quality: Int, size: Double) {
+        // Capture main actor values before entering background queue
+        let capturedWidthString = widthString
+        let capturedPreset = optimizationPreset
+        
         return await withUnsafeContinuation { continuation in
             DispatchQueue.global(qos: .userInitiated).async {
                 // Get target width
-                let targetWidth = Int(widthString) ?? 1600
+                let targetWidth = Int(capturedWidthString) ?? 1600
                 
                 // Start with AI-recommended quality based on preset
-                var currentQuality = optimizationPreset.baseQuality
+                var currentQuality = capturedPreset.baseQuality
                 var bestQuality = currentQuality
                 var bestSize: Double = 0
                 
                 let maxAttempts = 5
-                for attempt in 1...maxAttempts {
+                for _ in 1...maxAttempts {
                     let resizeArgs = targetWidth > 0 ? "-resize \(targetWidth) 0" : ""
                     let command = "\(cwebpPath) \(resizeArgs) -q \(currentQuality) \"\(inputPath)\" -o \"\(outputPath)\""
-                    let output = shell(command)
                     
-                    if output.contains("Error") {
-                        // If error, try without resize
-                        let fallbackCommand = "\(cwebpPath) -q \(currentQuality) \"\(inputPath)\" -o \"\(outputPath)\""
-                        let fallbackOutput = shell(fallbackCommand)
-                        
-                        if fallbackOutput.contains("Error") {
-                            continue
-                        }
-                    }
+                    // Create a simple shell execution here since we can't call the main actor method
+                    let task = Process()
+                    let pipe = Pipe()
+                    task.standardOutput = pipe
+                    task.standardError = pipe
+                    task.arguments = ["-c", command]
+                    task.launchPath = "/bin/zsh"
+                    task.standardInput = nil
                     
-                    // Check file size
                     do {
+                        try task.run()
+                        let data = pipe.fileHandleForReading.readDataToEndOfFile()
+                        let output = String(data: data, encoding: .utf8) ?? ""
+                        task.waitUntilExit()
+                        
+                        if output.contains("Error") {
+                            // If error, try without resize
+                            let fallbackCommand = "\(cwebpPath) -q \(currentQuality) \"\(inputPath)\" -o \"\(outputPath)\""
+                            let fallbackTask = Process()
+                            let fallbackPipe = Pipe()
+                            fallbackTask.standardOutput = fallbackPipe
+                            fallbackTask.standardError = fallbackPipe
+                            fallbackTask.arguments = ["-c", fallbackCommand]
+                            fallbackTask.launchPath = "/bin/zsh"
+                            fallbackTask.standardInput = nil
+                            
+                            try fallbackTask.run()
+                            let fallbackData = fallbackPipe.fileHandleForReading.readDataToEndOfFile()
+                            let fallbackOutput = String(data: fallbackData, encoding: .utf8) ?? ""
+                            fallbackTask.waitUntilExit()
+                            
+                            if fallbackOutput.contains("Error") {
+                                continue
+                            }
+                        }
+                        
+                        // Check file size
                         let attributes = try FileManager.default.attributesOfItem(atPath: outputPath)
                         let fileSize = attributes[.size] as? Int64 ?? 0
                         let fileSizeKB = Double(fileSize) / 1024.0

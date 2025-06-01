@@ -86,14 +86,16 @@ struct HeroInterfaceView: View {
         }
         .frame(width: 120, height: 100)
         .background(
-            RoundedRectangle(cornerRadius: 12).fill(
-                if #available(macOS 12.0, *) {
-                    .regularMaterial
-                } else {
-                    Color(NSColor.controlBackgroundColor)
-                }
-            )
+            RoundedRectangle(cornerRadius: 12).fill(backgroundMaterial)
         )
+    }
+    
+    private var backgroundMaterial: AnyShapeStyle {
+        if #available(macOS 12.0, *) {
+            return AnyShapeStyle(Material.regularMaterial)
+        } else {
+            return AnyShapeStyle(Color(NSColor.controlBackgroundColor))
+        }
     }
     
     private var modernDragDropZone: some View {

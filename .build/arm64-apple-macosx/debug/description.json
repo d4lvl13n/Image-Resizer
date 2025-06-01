@@ -240,6 +240,14 @@
         },
         {
           "kind" : "file",
+          "name" : "/Users/damienlarquey/ImageBatchWebPConverter/Sources/ImageBatchWebPConverter/Views/AIOptimizationPanelView.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/damienlarquey/ImageBatchWebPConverter/Sources/ImageBatchWebPConverter/Views/ActionAreaView.swift"
+        },
+        {
+          "kind" : "file",
           "name" : "/Users/damienlarquey/ImageBatchWebPConverter/Sources/ImageBatchWebPConverter/Views/AnalysisVisualizerView.swift"
         },
         {
@@ -260,6 +268,14 @@
         },
         {
           "kind" : "file",
+          "name" : "/Users/damienlarquey/ImageBatchWebPConverter/Sources/ImageBatchWebPConverter/Views/HeroInterfaceView.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/damienlarquey/ImageBatchWebPConverter/Sources/ImageBatchWebPConverter/Views/HistoryPanelView.swift"
+        },
+        {
+          "kind" : "file",
           "name" : "/Users/damienlarquey/ImageBatchWebPConverter/Sources/ImageBatchWebPConverter/Views/OnboardingView.swift"
         },
         {
@@ -268,7 +284,19 @@
         },
         {
           "kind" : "file",
+          "name" : "/Users/damienlarquey/ImageBatchWebPConverter/Sources/ImageBatchWebPConverter/Views/ProcessingInterfaceView.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/damienlarquey/ImageBatchWebPConverter/Sources/ImageBatchWebPConverter/Views/ProcessingLogView.swift"
+        },
+        {
+          "kind" : "file",
           "name" : "/Users/damienlarquey/ImageBatchWebPConverter/Sources/ImageBatchWebPConverter/Views/QuickActionsBar.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/damienlarquey/ImageBatchWebPConverter/Sources/ImageBatchWebPConverter/Views/SelectedFilesHeaderView.swift"
         },
         {
           "kind" : "file",
@@ -321,14 +349,21 @@
         "/Users/damienlarquey/ImageBatchWebPConverter/.build/arm64-apple-macosx/debug/ImageBatchWebPConverter.build/ComparisonToolbar.swift.o",
         "/Users/damienlarquey/ImageBatchWebPConverter/.build/arm64-apple-macosx/debug/ImageBatchWebPConverter.build/ImageComparisonView.swift.o",
         "/Users/damienlarquey/ImageBatchWebPConverter/.build/arm64-apple-macosx/debug/ImageBatchWebPConverter.build/EnhancedStatisticsPanel.swift.o",
+        "/Users/damienlarquey/ImageBatchWebPConverter/.build/arm64-apple-macosx/debug/ImageBatchWebPConverter.build/AIOptimizationPanelView.swift.o",
+        "/Users/damienlarquey/ImageBatchWebPConverter/.build/arm64-apple-macosx/debug/ImageBatchWebPConverter.build/ActionAreaView.swift.o",
         "/Users/damienlarquey/ImageBatchWebPConverter/.build/arm64-apple-macosx/debug/ImageBatchWebPConverter.build/AnalysisVisualizerView.swift.o",
         "/Users/damienlarquey/ImageBatchWebPConverter/.build/arm64-apple-macosx/debug/ImageBatchWebPConverter.build/AppMenu.swift.o",
         "/Users/damienlarquey/ImageBatchWebPConverter/.build/arm64-apple-macosx/debug/ImageBatchWebPConverter.build/ContentView.swift.o",
         "/Users/damienlarquey/ImageBatchWebPConverter/.build/arm64-apple-macosx/debug/ImageBatchWebPConverter.build/DragDropView.swift.o",
         "/Users/damienlarquey/ImageBatchWebPConverter/.build/arm64-apple-macosx/debug/ImageBatchWebPConverter.build/EnhancedProgressView.swift.o",
+        "/Users/damienlarquey/ImageBatchWebPConverter/.build/arm64-apple-macosx/debug/ImageBatchWebPConverter.build/HeroInterfaceView.swift.o",
+        "/Users/damienlarquey/ImageBatchWebPConverter/.build/arm64-apple-macosx/debug/ImageBatchWebPConverter.build/HistoryPanelView.swift.o",
         "/Users/damienlarquey/ImageBatchWebPConverter/.build/arm64-apple-macosx/debug/ImageBatchWebPConverter.build/OnboardingView.swift.o",
         "/Users/damienlarquey/ImageBatchWebPConverter/.build/arm64-apple-macosx/debug/ImageBatchWebPConverter.build/PresetsManager.swift.o",
+        "/Users/damienlarquey/ImageBatchWebPConverter/.build/arm64-apple-macosx/debug/ImageBatchWebPConverter.build/ProcessingInterfaceView.swift.o",
+        "/Users/damienlarquey/ImageBatchWebPConverter/.build/arm64-apple-macosx/debug/ImageBatchWebPConverter.build/ProcessingLogView.swift.o",
         "/Users/damienlarquey/ImageBatchWebPConverter/.build/arm64-apple-macosx/debug/ImageBatchWebPConverter.build/QuickActionsBar.swift.o",
+        "/Users/damienlarquey/ImageBatchWebPConverter/.build/arm64-apple-macosx/debug/ImageBatchWebPConverter.build/SelectedFilesHeaderView.swift.o",
         "/Users/damienlarquey/ImageBatchWebPConverter/.build/arm64-apple-macosx/debug/ImageBatchWebPConverter.build/SmartOptimizationView.swift.o",
         "/Users/damienlarquey/ImageBatchWebPConverter/.build/arm64-apple-macosx/debug/ImageBatchWebPConverter.build/SuccessPopup.swift.o",
         "/Users/damienlarquey/ImageBatchWebPConverter/.build/arm64-apple-macosx/debug/ImageBatchWebPConverter.build/SupportingViews.swift.o",
@@ -407,6 +442,14 @@
         },
         {
           "kind" : "file",
+          "name" : "/Users/damienlarquey/ImageBatchWebPConverter/.build/arm64-apple-macosx/debug/ImageBatchWebPConverter.build/AIOptimizationPanelView.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/damienlarquey/ImageBatchWebPConverter/.build/arm64-apple-macosx/debug/ImageBatchWebPConverter.build/ActionAreaView.swift.o"
+        },
+        {
+          "kind" : "file",
           "name" : "/Users/damienlarquey/ImageBatchWebPConverter/.build/arm64-apple-macosx/debug/ImageBatchWebPConverter.build/AnalysisVisualizerView.swift.o"
         },
         {
@@ -427,6 +470,14 @@
         },
         {
           "kind" : "file",
+          "name" : "/Users/damienlarquey/ImageBatchWebPConverter/.build/arm64-apple-macosx/debug/ImageBatchWebPConverter.build/HeroInterfaceView.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/damienlarquey/ImageBatchWebPConverter/.build/arm64-apple-macosx/debug/ImageBatchWebPConverter.build/HistoryPanelView.swift.o"
+        },
+        {
+          "kind" : "file",
           "name" : "/Users/damienlarquey/ImageBatchWebPConverter/.build/arm64-apple-macosx/debug/ImageBatchWebPConverter.build/OnboardingView.swift.o"
         },
         {
@@ -435,7 +486,19 @@
         },
         {
           "kind" : "file",
+          "name" : "/Users/damienlarquey/ImageBatchWebPConverter/.build/arm64-apple-macosx/debug/ImageBatchWebPConverter.build/ProcessingInterfaceView.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/damienlarquey/ImageBatchWebPConverter/.build/arm64-apple-macosx/debug/ImageBatchWebPConverter.build/ProcessingLogView.swift.o"
+        },
+        {
+          "kind" : "file",
           "name" : "/Users/damienlarquey/ImageBatchWebPConverter/.build/arm64-apple-macosx/debug/ImageBatchWebPConverter.build/QuickActionsBar.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/damienlarquey/ImageBatchWebPConverter/.build/arm64-apple-macosx/debug/ImageBatchWebPConverter.build/SelectedFilesHeaderView.swift.o"
         },
         {
           "kind" : "file",
@@ -466,14 +529,21 @@
         "/Users/damienlarquey/ImageBatchWebPConverter/Sources/ImageBatchWebPConverter/Comparison/ComparisonToolbar.swift",
         "/Users/damienlarquey/ImageBatchWebPConverter/Sources/ImageBatchWebPConverter/Comparison/ImageComparisonView.swift",
         "/Users/damienlarquey/ImageBatchWebPConverter/Sources/ImageBatchWebPConverter/Statistics/EnhancedStatisticsPanel.swift",
+        "/Users/damienlarquey/ImageBatchWebPConverter/Sources/ImageBatchWebPConverter/Views/AIOptimizationPanelView.swift",
+        "/Users/damienlarquey/ImageBatchWebPConverter/Sources/ImageBatchWebPConverter/Views/ActionAreaView.swift",
         "/Users/damienlarquey/ImageBatchWebPConverter/Sources/ImageBatchWebPConverter/Views/AnalysisVisualizerView.swift",
         "/Users/damienlarquey/ImageBatchWebPConverter/Sources/ImageBatchWebPConverter/Views/AppMenu.swift",
         "/Users/damienlarquey/ImageBatchWebPConverter/Sources/ImageBatchWebPConverter/Views/ContentView.swift",
         "/Users/damienlarquey/ImageBatchWebPConverter/Sources/ImageBatchWebPConverter/Views/DragDropView.swift",
         "/Users/damienlarquey/ImageBatchWebPConverter/Sources/ImageBatchWebPConverter/Views/EnhancedProgressView.swift",
+        "/Users/damienlarquey/ImageBatchWebPConverter/Sources/ImageBatchWebPConverter/Views/HeroInterfaceView.swift",
+        "/Users/damienlarquey/ImageBatchWebPConverter/Sources/ImageBatchWebPConverter/Views/HistoryPanelView.swift",
         "/Users/damienlarquey/ImageBatchWebPConverter/Sources/ImageBatchWebPConverter/Views/OnboardingView.swift",
         "/Users/damienlarquey/ImageBatchWebPConverter/Sources/ImageBatchWebPConverter/Views/PresetsManager.swift",
+        "/Users/damienlarquey/ImageBatchWebPConverter/Sources/ImageBatchWebPConverter/Views/ProcessingInterfaceView.swift",
+        "/Users/damienlarquey/ImageBatchWebPConverter/Sources/ImageBatchWebPConverter/Views/ProcessingLogView.swift",
         "/Users/damienlarquey/ImageBatchWebPConverter/Sources/ImageBatchWebPConverter/Views/QuickActionsBar.swift",
+        "/Users/damienlarquey/ImageBatchWebPConverter/Sources/ImageBatchWebPConverter/Views/SelectedFilesHeaderView.swift",
         "/Users/damienlarquey/ImageBatchWebPConverter/Sources/ImageBatchWebPConverter/Views/SmartOptimizationView.swift",
         "/Users/damienlarquey/ImageBatchWebPConverter/Sources/ImageBatchWebPConverter/Views/SuccessPopup.swift",
         "/Users/damienlarquey/ImageBatchWebPConverter/Sources/ImageBatchWebPConverter/Views/SupportingViews.swift",
@@ -833,14 +903,21 @@
       "/Users/damienlarquey/ImageBatchWebPConverter/Sources/ImageBatchWebPConverter/Comparison/ComparisonToolbar.swift",
       "/Users/damienlarquey/ImageBatchWebPConverter/Sources/ImageBatchWebPConverter/Comparison/ImageComparisonView.swift",
       "/Users/damienlarquey/ImageBatchWebPConverter/Sources/ImageBatchWebPConverter/Statistics/EnhancedStatisticsPanel.swift",
+      "/Users/damienlarquey/ImageBatchWebPConverter/Sources/ImageBatchWebPConverter/Views/AIOptimizationPanelView.swift",
+      "/Users/damienlarquey/ImageBatchWebPConverter/Sources/ImageBatchWebPConverter/Views/ActionAreaView.swift",
       "/Users/damienlarquey/ImageBatchWebPConverter/Sources/ImageBatchWebPConverter/Views/AnalysisVisualizerView.swift",
       "/Users/damienlarquey/ImageBatchWebPConverter/Sources/ImageBatchWebPConverter/Views/AppMenu.swift",
       "/Users/damienlarquey/ImageBatchWebPConverter/Sources/ImageBatchWebPConverter/Views/ContentView.swift",
       "/Users/damienlarquey/ImageBatchWebPConverter/Sources/ImageBatchWebPConverter/Views/DragDropView.swift",
       "/Users/damienlarquey/ImageBatchWebPConverter/Sources/ImageBatchWebPConverter/Views/EnhancedProgressView.swift",
+      "/Users/damienlarquey/ImageBatchWebPConverter/Sources/ImageBatchWebPConverter/Views/HeroInterfaceView.swift",
+      "/Users/damienlarquey/ImageBatchWebPConverter/Sources/ImageBatchWebPConverter/Views/HistoryPanelView.swift",
       "/Users/damienlarquey/ImageBatchWebPConverter/Sources/ImageBatchWebPConverter/Views/OnboardingView.swift",
       "/Users/damienlarquey/ImageBatchWebPConverter/Sources/ImageBatchWebPConverter/Views/PresetsManager.swift",
+      "/Users/damienlarquey/ImageBatchWebPConverter/Sources/ImageBatchWebPConverter/Views/ProcessingInterfaceView.swift",
+      "/Users/damienlarquey/ImageBatchWebPConverter/Sources/ImageBatchWebPConverter/Views/ProcessingLogView.swift",
       "/Users/damienlarquey/ImageBatchWebPConverter/Sources/ImageBatchWebPConverter/Views/QuickActionsBar.swift",
+      "/Users/damienlarquey/ImageBatchWebPConverter/Sources/ImageBatchWebPConverter/Views/SelectedFilesHeaderView.swift",
       "/Users/damienlarquey/ImageBatchWebPConverter/Sources/ImageBatchWebPConverter/Views/SmartOptimizationView.swift",
       "/Users/damienlarquey/ImageBatchWebPConverter/Sources/ImageBatchWebPConverter/Views/SuccessPopup.swift",
       "/Users/damienlarquey/ImageBatchWebPConverter/Sources/ImageBatchWebPConverter/Views/SupportingViews.swift",
@@ -1130,6 +1207,14 @@
         },
         {
           "kind" : "file",
+          "name" : "/Users/damienlarquey/ImageBatchWebPConverter/Sources/ImageBatchWebPConverter/Views/AIOptimizationPanelView.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/damienlarquey/ImageBatchWebPConverter/Sources/ImageBatchWebPConverter/Views/ActionAreaView.swift"
+        },
+        {
+          "kind" : "file",
           "name" : "/Users/damienlarquey/ImageBatchWebPConverter/Sources/ImageBatchWebPConverter/Views/AnalysisVisualizerView.swift"
         },
         {
@@ -1150,6 +1235,14 @@
         },
         {
           "kind" : "file",
+          "name" : "/Users/damienlarquey/ImageBatchWebPConverter/Sources/ImageBatchWebPConverter/Views/HeroInterfaceView.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/damienlarquey/ImageBatchWebPConverter/Sources/ImageBatchWebPConverter/Views/HistoryPanelView.swift"
+        },
+        {
+          "kind" : "file",
           "name" : "/Users/damienlarquey/ImageBatchWebPConverter/Sources/ImageBatchWebPConverter/Views/OnboardingView.swift"
         },
         {
@@ -1158,7 +1251,19 @@
         },
         {
           "kind" : "file",
+          "name" : "/Users/damienlarquey/ImageBatchWebPConverter/Sources/ImageBatchWebPConverter/Views/ProcessingInterfaceView.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/damienlarquey/ImageBatchWebPConverter/Sources/ImageBatchWebPConverter/Views/ProcessingLogView.swift"
+        },
+        {
+          "kind" : "file",
           "name" : "/Users/damienlarquey/ImageBatchWebPConverter/Sources/ImageBatchWebPConverter/Views/QuickActionsBar.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/damienlarquey/ImageBatchWebPConverter/Sources/ImageBatchWebPConverter/Views/SelectedFilesHeaderView.swift"
         },
         {
           "kind" : "file",
@@ -1220,6 +1325,14 @@
         },
         {
           "kind" : "file",
+          "name" : "/Users/damienlarquey/ImageBatchWebPConverter/.build/arm64-apple-macosx/debug/ImageBatchWebPConverter.build/AIOptimizationPanelView.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/damienlarquey/ImageBatchWebPConverter/.build/arm64-apple-macosx/debug/ImageBatchWebPConverter.build/ActionAreaView.swift.o"
+        },
+        {
+          "kind" : "file",
           "name" : "/Users/damienlarquey/ImageBatchWebPConverter/.build/arm64-apple-macosx/debug/ImageBatchWebPConverter.build/AnalysisVisualizerView.swift.o"
         },
         {
@@ -1260,6 +1373,14 @@
         },
         {
           "kind" : "file",
+          "name" : "/Users/damienlarquey/ImageBatchWebPConverter/.build/arm64-apple-macosx/debug/ImageBatchWebPConverter.build/HeroInterfaceView.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/damienlarquey/ImageBatchWebPConverter/.build/arm64-apple-macosx/debug/ImageBatchWebPConverter.build/HistoryPanelView.swift.o"
+        },
+        {
+          "kind" : "file",
           "name" : "/Users/damienlarquey/ImageBatchWebPConverter/.build/arm64-apple-macosx/debug/ImageBatchWebPConverter.build/ImageComparisonView.swift.o"
         },
         {
@@ -1272,7 +1393,19 @@
         },
         {
           "kind" : "file",
+          "name" : "/Users/damienlarquey/ImageBatchWebPConverter/.build/arm64-apple-macosx/debug/ImageBatchWebPConverter.build/ProcessingInterfaceView.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/damienlarquey/ImageBatchWebPConverter/.build/arm64-apple-macosx/debug/ImageBatchWebPConverter.build/ProcessingLogView.swift.o"
+        },
+        {
+          "kind" : "file",
           "name" : "/Users/damienlarquey/ImageBatchWebPConverter/.build/arm64-apple-macosx/debug/ImageBatchWebPConverter.build/QuickActionsBar.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/damienlarquey/ImageBatchWebPConverter/.build/arm64-apple-macosx/debug/ImageBatchWebPConverter.build/SelectedFilesHeaderView.swift.o"
         },
         {
           "kind" : "file",
