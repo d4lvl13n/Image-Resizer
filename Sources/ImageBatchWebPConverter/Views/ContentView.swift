@@ -168,29 +168,7 @@ struct ContentView: View {
         isConverting = true
         progress = 0
         
-        // Create and show comparison window at the start
-        await MainActor.run {
-            if windowManager.comparisonWindow == nil {
-                let window = windowManager.createComparisonWindow(content: 
-                    ComparisonImagesView(
-                        originalImage: NSImage(),  // Will be updated with first image
-                        optimizedImage: NSImage(),
-                        originalSize: 0,
-                        optimizedSize: 0,
-                        zoomLevel: 1.0,
-                        processedImages: processedImages,
-                        selectedMode: $comparisonMode,
-                        onImageSelected: { index in
-                            let image = processedImages[index]
-                            currentComparison = (image.original, image.optimized)
-                            currentSizes = (image.originalSize, image.optimizedSize)
-                            currentAnalysis = (image.contentType, image.quality)
-                        }
-                    )
-                )
-                window.makeKeyAndOrderFront(nil)
-            }
-        }
+        // Don't create comparison window yet - wait for first image to be processed
         
         // Determine images to process
         let imagesToProcess: [URL]
@@ -346,6 +324,28 @@ struct ContentView: View {
                             self.currentComparison = (originalImage, optimizedImage)
                             self.currentSizes = (originalSize, optimizedSize)
                             self.currentAnalysis = (contentType, finalQuality)
+                            
+                            // Create and show comparison window for the first image
+                            if self.windowManager.comparisonWindow == nil {
+                                let window = self.windowManager.createComparisonWindow(content: 
+                                    ComparisonImagesView(
+                                        originalImage: originalImage,
+                                        optimizedImage: optimizedImage,
+                                        originalSize: originalSize,
+                                        optimizedSize: optimizedSize,
+                                        zoomLevel: 1.0,
+                                        processedImages: self.processedImages,
+                                        selectedMode: self.$comparisonMode,
+                                        onImageSelected: { index in
+                                            let image = self.processedImages[index]
+                                            self.currentComparison = (image.original, image.optimized)
+                                            self.currentSizes = (image.originalSize, image.optimizedSize)
+                                            self.currentAnalysis = (image.contentType, image.quality)
+                                        }
+                                    )
+                                )
+                                window.makeKeyAndOrderFront(nil)
+                            }
                         }
                         
                         let reduction = Int64.calculateReduction(original: originalSize, optimized: optimizedSize)
