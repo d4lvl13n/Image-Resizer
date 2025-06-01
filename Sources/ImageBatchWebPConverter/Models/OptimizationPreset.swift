@@ -1,6 +1,6 @@
 import Foundation
 
-public enum OptimizationPreset: String, CaseIterable, Codable {
+public enum OptimizationPreset: String, CaseIterable, Codable, Sendable {
     case maximum = "Maximum Quality"
     case balanced = "Balanced"
     case aggressive = "Aggressive Compression"

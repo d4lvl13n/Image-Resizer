@@ -1,6 +1,6 @@
 import SwiftUI
 import AppKit
-import Models
+@preconcurrency import Models
 import Utils
 import Components
 
@@ -299,7 +299,7 @@ struct ContentView: View {
             }
             
             // Get target width from widthString
-            let targetWidth = Int(widthString) ?? 1600
+            let _ = Int(widthString) ?? 1600
             
             // Analyze image with AI before processing
             do {
@@ -310,11 +310,10 @@ struct ContentView: View {
                 }
                 
                 // Use AI-recommended quality based on analysis and preset
-                let targetQuality = optimizationPreset.baseQuality
                 let targetSizeKB = optimizationPreset == .custom ? targetFileSize : optimizationPreset.targetSize
                 
                 // Process the image with AI settings
-                let result = await optimizeImage(
+                let _ = await optimizeImage(
                     inputPath: imageURL.path,
                     outputPath: outputURL.path,
                     targetSize: targetSizeKB,
