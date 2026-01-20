@@ -2,14 +2,14 @@
 import PackageDescription
 
 let package = Package(
-    name: "ImageBatchWebPConverter",
+    name: "SmartWebP",
     platforms: [
         .macOS(.v13)
     ],
     products: [
         .executable(
-            name: "ImageBatchWebPConverter",
-            targets: ["ImageBatchWebPConverter"]
+            name: "SmartWebP",
+            targets: ["SmartWebP"]
         )
     ],
     dependencies: [],
@@ -30,7 +30,7 @@ let package = Package(
             path: "Sources/ImageBatchWebPConverter/Components"
         ),
         .executableTarget(
-            name: "ImageBatchWebPConverter",
+            name: "SmartWebP",
             dependencies: ["Models", "Utils", "Components"],
             path: "Sources/ImageBatchWebPConverter",
             exclude: ["Models", "Utils", "Components", "Resources/Info.plist"],

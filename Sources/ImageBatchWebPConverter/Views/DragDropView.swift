@@ -9,74 +9,35 @@ struct DragDropView: View {
     
     var body: some View {
         ZStack {
-            // Background with glass morphism
-            RoundedRectangle(cornerRadius: 24)
-                .fill(dropZoneMaterial)
-                .overlay(
-                    RoundedRectangle(cornerRadius: 24)
-                        .strokeBorder(
-                            LinearGradient(
-                                colors: isDragging ? 
-                                    [.blue.opacity(0.8), .blue.opacity(0.4)] : 
-                                    [.gray.opacity(0.2), .gray.opacity(0.1)],
-                                startPoint: .topLeading,
-                                endPoint: .bottomTrailing
-                            ),
-                            lineWidth: isDragging ? 3 : 2
-                        )
+            RoundedRectangle(cornerRadius: 20)
+                .strokeBorder(
+                    isDragging ? PremiumStyle.accent : Color.secondary.opacity(0.25),
+                    style: StrokeStyle(lineWidth: isDragging ? 2 : 1.25, dash: [5, 6])
                 )
                 .background(
-                    RoundedRectangle(cornerRadius: 24)
-                        .fill(
-                            isDragging ? 
-                                .blue.opacity(0.05) : 
-                                .clear
-                        )
+                    RoundedRectangle(cornerRadius: 20)
+                        .fill(Color.clear)
                 )
-                .scaleEffect(isDragging ? 1.02 : (isHovered ? 1.01 : 1.0))
-                .animation(.spring(response: 0.4, dampingFraction: 0.8), value: isDragging)
+                .shadow(color: isHovered ? PremiumStyle.accent.opacity(0.08) : .clear, radius: 12, x: 0, y: 6)
+                .scaleEffect(isDragging ? 1.01 : (isHovered ? 1.004 : 1.0))
+                .animation(.spring(response: 0.4, dampingFraction: 0.85), value: isDragging)
                 .animation(.easeInOut(duration: 0.2), value: isHovered)
             
-            VStack(spacing: 32) {
-                // Icon with animation
-                VStack(spacing: 16) {
-                    ZStack {
-                        // Background circle
-                        Circle()
-                            .fill(.blue.opacity(isDragging ? 0.2 : 0.1))
-                            .frame(width: 120, height: 120)
-                            .scaleEffect(isDragging ? 1.1 : 1.0)
-                        
-                        // Main icon
-                        if #available(macOS 14.0, *) {
-                            Image(systemName: isDragging ? "arrow.down.circle.fill" : "plus.circle.fill")
-                                .font(.system(size: 56, weight: .light))
-                                .foregroundStyle(
-                                    isDragging ? 
-                                        .blue : 
-                                        Color.secondary
-                                )
-                                .symbolEffect(.bounce, value: isDragging)
-                                .symbolEffect(.pulse.wholeSymbol, options: .repeating, value: isDragging)
-                        } else {
-                            Image(systemName: isDragging ? "arrow.down.circle.fill" : "plus.circle.fill")
-                                .font(.system(size: 56, weight: .light))
-                                .foregroundStyle(
-                                    isDragging ? 
-                                        .blue : 
-                                        Color.secondary
-                                )
-                        }
-                    }
-                    .animation(.spring(response: 0.6, dampingFraction: 0.7), value: isDragging)
+            VStack(spacing: 22) {
+                ZStack {
+                    Circle()
+                        .fill(PremiumStyle.accent.opacity(isDragging ? 0.18 : 0.08))
+                        .frame(width: 72, height: 72)
+                    
+                    Image(systemName: isDragging ? "arrow.down.circle.fill" : "plus.circle")
+                        .font(.system(size: 32, weight: .light))
+                        .foregroundStyle(isDragging ? PremiumStyle.accent : .secondary)
                 }
                 
-                // Text content
-                VStack(spacing: 12) {
-                    Text(isDragging ? "Drop to optimize" : "Drop images or folders")
-                        .font(.largeTitle)
-                        .fontWeight(.medium)
-                        .foregroundColor(isDragging ? .blue : .primary)
+                VStack(spacing: 10) {
+                    Text(isDragging ? "Drop to optimize" : "Drag images or folders")
+                        .font(.system(size: 22, weight: .semibold, design: .rounded))
+                        .foregroundColor(isDragging ? PremiumStyle.accent : .primary)
                     
                     Group {
                         if !selectedFiles.isEmpty {
@@ -85,47 +46,35 @@ struct DragDropView: View {
                                     .foregroundColor(.green)
                                 Text("\(selectedFiles.count) files selected")
                             }
-                            .font(.title2)
+                            .font(.system(size: 15, weight: .medium))
                             .foregroundColor(.green)
-                            .transition(.asymmetric(
-                                insertion: .scale.combined(with: .opacity),
-                                removal: .opacity
-                            ))
                         } else if inputFolder != nil {
                             HStack(spacing: 6) {
                                 Image(systemName: "checkmark.circle.fill")
                                     .foregroundColor(.green)
                                 Text("Folder selected")
                             }
-                            .font(.title2)
+                            .font(.system(size: 15, weight: .medium))
                             .foregroundColor(.green)
-                            .transition(.asymmetric(
-                                insertion: .scale.combined(with: .opacity),
-                                removal: .opacity
-                            ))
                         } else {
-                            VStack(spacing: 8) {
-                                Text("AI will automatically optimize for web use")
-                                    .font(.title2)
-                                    .foregroundColor(.secondary)
-                                    .multilineTextAlignment(.center)
+                            VStack(spacing: 6) {
+                                Text("Click to browse")
+                                    .font(.system(size: 13, weight: .medium, design: .rounded))
+                                    .foregroundColor(PremiumStyle.accent)
                                 
-                                Text("Click here to browse files")
-                                    .font(.title3)
-                                    .foregroundColor(.blue)
-                                    .fontWeight(.medium)
+                                Text("JPEG, PNG, HEIC, TIFF")
+                                    .font(.system(size: 12, weight: .regular))
+                                    .foregroundColor(.secondary)
                             }
                         }
                     }
-                    .animation(.spring(response: 0.5, dampingFraction: 0.8), value: selectedFiles.count)
-                    .animation(.spring(response: 0.5, dampingFraction: 0.8), value: inputFolder != nil)
+                    .animation(.easeInOut(duration: 0.2), value: selectedFiles.count)
+                    .animation(.easeInOut(duration: 0.2), value: inputFolder != nil)
                 }
-                
-                // Remove action buttons completely - the entire zone is now clickable
             }
-            .padding(40)
+            .padding(36)
         }
-        .frame(height: 360)
+        .frame(height: 320)
         .contentShape(Rectangle())
         .onDrop(of: [.fileURL], isTargeted: $isDragging) { providers in
             handleDrop(providers: providers)
@@ -287,11 +236,4 @@ struct DragDropView: View {
         }
     }
     
-    private var dropZoneMaterial: AnyShapeStyle {
-        if #available(macOS 12.0, *) {
-            return AnyShapeStyle(Material.ultraThinMaterial)
-        } else {
-            return AnyShapeStyle(Color(NSColor.controlBackgroundColor))
-        }
-    }
-} 
+}

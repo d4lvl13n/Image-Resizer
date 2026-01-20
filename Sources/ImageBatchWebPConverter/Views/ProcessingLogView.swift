@@ -8,8 +8,8 @@ struct ProcessingLogView: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 8) {
             HStack {
-                Text("Processing Log")
-                    .font(.title2)
+                Text("Processing")
+                    .font(.system(size: 15, weight: .semibold, design: .rounded))
                 Spacer()
                 if isConverting {
                     ProgressView(value: progress)
@@ -25,16 +25,8 @@ struct ProcessingLogView: View {
             .frame(maxHeight: 120)
             .padding(12)
             .background(
-                RoundedRectangle(cornerRadius: 8).fill(logMaterial)
+                PremiumStyle.cardBackground(cornerRadius: 10)
             )
-        }
-    }
-    
-    private var logMaterial: AnyShapeStyle {
-        if #available(macOS 12.0, *) {
-            return AnyShapeStyle(Material.regularMaterial)
-        } else {
-            return AnyShapeStyle(Color(NSColor.controlBackgroundColor))
         }
     }
 }

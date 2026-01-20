@@ -14,7 +14,10 @@ public extension Double {
 
 public extension Int64 {
     static func calculateReduction(original: Int64, optimized: Int64) -> Int {
+        guard original > 0 else {
+            return 0
+        }
         let reduction = Double(original - optimized) / Double(original) * 100
         return Int(reduction)
     }
-} 
+}

@@ -9,6 +9,8 @@ struct HeroInterfaceView: View {
     @Binding var outputFolder: URL?
     @Binding var showLaunchAnimation: Bool
     
+    @StateObject private var licenseManager = LicenseManager.shared
+    
     let processedImages: [(
         original: NSImage,
         optimized: NSImage,
@@ -22,36 +24,42 @@ struct HeroInterfaceView: View {
     var body: some View {
         VStack(spacing: 0) {
             // Hero Header
-            VStack(spacing: 24) {
+            VStack(spacing: 20) {
                 // App Icon & Title
                 HStack(spacing: 16) {
                     if #available(macOS 14.0, *) {
                         Image(systemName: "sparkles")
-                            .font(.system(size: 48, weight: .light))
-                            .foregroundStyle(.blue.gradient)
+                            .font(.system(size: 40, weight: .medium))
+                            .foregroundStyle(PremiumStyle.accent)
                             .symbolEffect(.variableColor.iterative, value: showLaunchAnimation)
                     } else {
                         Image(systemName: "sparkles")
-                            .font(.system(size: 48, weight: .light))
-                            .foregroundStyle(.blue.gradient)
+                            .font(.system(size: 40, weight: .medium))
+                            .foregroundStyle(PremiumStyle.accent)
                     }
                     
                     VStack(alignment: .leading, spacing: 4) {
                         Text("WebP Optimizer")
-                            .font(.system(size: 48, weight: .light, design: .default))
-                        Text("AI-powered image optimization")
-                            .font(.title)
+                            .font(.system(size: 36, weight: .semibold, design: .rounded))
+                        Text("Batch conversion with intelligent compression")
+                            .font(.system(size: 15, weight: .regular, design: .rounded))
                             .foregroundColor(.secondary)
                     }
                 }
                 .opacity(showLaunchAnimation ? 0 : 1)
                 .offset(y: showLaunchAnimation ? -30 : 0)
                 
-                // Stats Cards
+                // Metrics row
                 HStack(spacing: 20) {
-                    statsCard("Processed", "\(processedImages.count)", "photo.stack")
-                    statsCard("Saved", Double(totalSpaceSaved).formatFileSize(), "arrow.down.circle")
-                    statsCard("Quality", "AI Optimized", "sparkles")
+                    metricView(title: "Processed", value: "\(processedImages.count)")
+                    Divider().frame(height: 22)
+                    metricView(title: "Saved", value: Double(totalSpaceSaved).formatFileSize())
+                    Divider().frame(height: 22)
+                    metricView(title: "Quality", value: "AI Optimized")
+                    if !licenseManager.isLicensed {
+                        Divider().frame(height: 22)
+                        metricView(title: "Trial", value: "\(licenseManager.trialDaysRemaining) days left")
+                    }
                 }
                 .opacity(showLaunchAnimation ? 0 : 1)
                 .offset(y: showLaunchAnimation ? 20 : 0)
@@ -62,7 +70,18 @@ struct HeroInterfaceView: View {
             Spacer()
             
             // Main Drop Zone
-            modernDragDropZone
+            VStack(spacing: 12) {
+                modernDragDropZone
+                
+                HStack(spacing: 6) {
+                    Image(systemName: "lock.shield")
+                        .font(.system(size: 12, weight: .medium))
+                        .foregroundStyle(PremiumStyle.accent)
+                    Text("Private by design. All conversions run locally.")
+                        .font(.system(size: 12, weight: .medium, design: .rounded))
+                        .foregroundColor(.secondary)
+                }
+            }
                 .padding(.horizontal, 40)
             
             Spacer()
@@ -70,31 +89,14 @@ struct HeroInterfaceView: View {
     }
     
     // MARK: - Components
-    private func statsCard(_ title: String, _ value: String, _ icon: String) -> some View {
-        VStack(spacing: 8) {
-            Image(systemName: icon)
-                .font(.largeTitle)
-                .foregroundColor(.blue)
-            
+    private func metricView(title: String, value: String) -> some View {
+        VStack(spacing: 4) {
             Text(value)
-                .font(.largeTitle)
-                .fontWeight(.semibold)
-            
+                .font(.system(size: 18, weight: .semibold, design: .rounded))
+                .foregroundColor(.primary)
             Text(title)
-                .font(.title3)
+                .font(.system(size: 11, weight: .medium, design: .rounded))
                 .foregroundColor(.secondary)
-        }
-        .frame(width: 120, height: 100)
-        .background(
-            RoundedRectangle(cornerRadius: 12).fill(backgroundMaterial)
-        )
-    }
-    
-    private var backgroundMaterial: AnyShapeStyle {
-        if #available(macOS 12.0, *) {
-            return AnyShapeStyle(Material.regularMaterial)
-        } else {
-            return AnyShapeStyle(Color(NSColor.controlBackgroundColor))
         }
     }
     

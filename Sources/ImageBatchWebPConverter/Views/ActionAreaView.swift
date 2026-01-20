@@ -2,62 +2,133 @@ import SwiftUI
 
 struct ActionAreaView: View {
     @Binding var isConverting: Bool
-    let onStartOptimization: () async -> Void
+    let onStartOptimization: () -> Void
+    let onCancel: () -> Void
+    
+    @State private var isHovering = false
+    @State private var progressRing: Double = 0.0
     
     var body: some View {
-        Button(action: {
-            Task {
-                await onStartOptimization()
-            }
-        }) {
-            HStack(spacing: 16) {
-                if isConverting {
-                    ProgressView()
-                        .scaleEffect(1.2)
-                        .frame(width: 24, height: 24)
-                } else {
-                    Image(systemName: "wand.and.stars")
-                        .font(.title)
+        HStack {
+            Spacer()
+            
+            HStack(spacing: 12) {
+                Button(action: onStartOptimization) {
+                    HStack(spacing: 10) {
+                        ZStack {
+                            if isConverting {
+                                Circle()
+                                    .stroke(.white.opacity(0.35), lineWidth: 2)
+                                    .frame(width: 16, height: 16)
+                                
+                                Circle()
+                                    .trim(from: 0, to: progressRing)
+                                    .stroke(.white, style: StrokeStyle(lineWidth: 2, lineCap: .round))
+                                    .frame(width: 16, height: 16)
+                                    .rotationEffect(.degrees(-90))
+                            } else {
+                                Image(systemName: "wand.and.stars")
+                                    .font(.system(size: 14, weight: .medium))
+                                    .foregroundStyle(.white)
+                            }
+                        }
+                        
+                        Text(isConverting ? "Optimizing..." : "Start Optimization")
+                            .font(.system(size: 14, weight: .semibold, design: .rounded))
+                            .foregroundStyle(.white)
+                        
+                        if !isConverting {
+                            Image(systemName: "arrow.right")
+                                .font(.system(size: 11, weight: .medium))
+                                .foregroundStyle(.white.opacity(0.8))
+                                .offset(x: isHovering ? 1 : 0)
+                        }
+                    }
+                    .padding(.vertical, 12)
+                    .padding(.horizontal, 20)
+                    .background(buttonBackground)
+                    .overlay(
+                        RoundedRectangle(cornerRadius: 12)
+                            .stroke(.white.opacity(0.2), lineWidth: 1)
+                    )
+                    .shadow(color: .black.opacity(0.12), radius: 10, x: 0, y: 6)
+                }
+                .buttonStyle(.plain)
+                .disabled(isConverting)
+                .scaleEffect(isHovering ? 1.02 : 1.0)
+                .animation(.easeInOut(duration: 0.18), value: isHovering)
+                .onHover { hovering in
+                    isHovering = hovering
                 }
                 
-                Text(isConverting ? "Optimizing with AI..." : "Start Optimization")
-                    .font(.title2)
-                    .fontWeight(.semibold)
+                if isConverting {
+                    Button(action: onCancel) {
+                        Text("Cancel")
+                            .font(.system(size: 13, weight: .medium, design: .rounded))
+                            .foregroundStyle(.primary)
+                            .padding(.vertical, 10)
+                            .padding(.horizontal, 16)
+                            .background(
+                                RoundedRectangle(cornerRadius: 10)
+                                    .fill(.ultraThinMaterial)
+                            )
+                            .overlay(
+                                RoundedRectangle(cornerRadius: 10)
+                                    .stroke(PremiumStyle.border, lineWidth: 1)
+                            )
+                    }
+                    .buttonStyle(.plain)
+                }
             }
-            .frame(maxWidth: .infinity)
-            .padding(.vertical, 24)
+            
+            Spacer()
         }
-        .background {
-            if isConverting {
-                RoundedRectangle(cornerRadius: 16)
-                    .fill(buttonMaterial)
+        .onChange(of: isConverting) { converting in
+            if converting {
+                withAnimation(.linear(duration: 1.6).repeatForever(autoreverses: false)) {
+                    progressRing = 1.0
+                }
             } else {
-                RoundedRectangle(cornerRadius: 16)
-                    .fill(LinearGradient(colors: [.blue, .blue.opacity(0.8)], startPoint: .topLeading, endPoint: .bottomTrailing))
+                progressRing = 0.0
             }
         }
-        .foregroundColor(isConverting ? .primary : .white)
-        .disabled(isConverting)
-        .buttonStyle(.plain)
-        .scaleEffect(isConverting ? 0.98 : 1.0)
-        .animation(.easeInOut(duration: 0.1), value: isConverting)
     }
     
-    private var buttonMaterial: AnyShapeStyle {
-        if #available(macOS 12.0, *) {
-            return AnyShapeStyle(Material.regularMaterial)
-        } else {
-            return AnyShapeStyle(Color(NSColor.controlBackgroundColor))
-        }
+    private var buttonBackground: some View {
+        RoundedRectangle(cornerRadius: 12)
+            .fill(
+                LinearGradient(
+                    colors: [
+                        PremiumStyle.accent,
+                        PremiumStyle.accentSoft
+                    ],
+                    startPoint: .topLeading,
+                    endPoint: .bottomTrailing
+                )
+            )
+            .opacity(isConverting ? 0.9 : 1.0)
     }
 }
 
 #Preview {
-    ActionAreaView(
-        isConverting: .constant(false),
-        onStartOptimization: {
-            // Preview action
-        }
-    )
+    VStack(spacing: 20) {
+        ActionAreaView(
+            isConverting: .constant(false),
+            onStartOptimization: {
+                // Preview action
+            },
+            onCancel: {}
+        )
+        
+        ActionAreaView(
+            isConverting: .constant(true),
+            onStartOptimization: {
+                // Preview action
+            },
+            onCancel: {}
+        )
+    }
     .padding()
-} 
+    .frame(width: 600)
+    .background(Color(NSColor.windowBackgroundColor))
+}

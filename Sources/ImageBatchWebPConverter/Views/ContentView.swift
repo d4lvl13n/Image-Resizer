@@ -14,7 +14,6 @@ struct ContentView: View {
     @State private var isConverting: Bool      = false
     @State private var statusMessage: String   = ""
     @State private var progress: Double = 0
-    @State private var isSmartMode: Bool = true  // AI ON by default
     @State private var targetFileSize: Double = 500 // KB
     @State private var optimizationPreset: OptimizationPreset = .balanced
     @State private var showComparison: Bool = false
@@ -36,6 +35,21 @@ struct ContentView: View {
     @StateObject private var windowManager = WindowManager.shared
     @State private var showProMode = false  // Pro mode for advanced settings
     @State private var hoveredCard: String? = nil
+    @State private var conversionTask: Task<Void, Never>? = nil
+    @State private var lastOutputFolder: URL? = nil
+    @StateObject private var licenseManager = LicenseManager.shared
+    @AppStorage("preferredWidth") private var storedWidthString: String = "1600"
+    @AppStorage("preferredTargetFileSize") private var storedTargetFileSize: Double = 500
+    @AppStorage("preferredOptimizationPreset") private var storedOptimizationPreset: String = OptimizationPreset.balanced.rawValue
+    @AppStorage("preferredOutputFolder") private var storedOutputFolderPath: String = ""
+    @AppStorage("includeSubfolders") private var includeSubfolders: Bool = false
+    @AppStorage("openOutputOnCompletion") private var openOutputOnCompletion: Bool = true
+    @AppStorage("showComparisonOnFirstImage") private var showComparisonOnFirstImage: Bool = true
+    @AppStorage("showLogs") private var showLogs: Bool = false
+    @AppStorage("showLicenseSheet") private var showLicenseSheet: Bool = false
+    @AppStorage("outputConflictPolicy") private var storedOutputConflictPolicy: String = OutputConflictPolicy.createCopy.rawValue
+    @State private var outputConflictPolicy: OutputConflictPolicy = .createCopy
+    private let maxLogLines = 300
     
     // Computed properties
     private var hasInput: Bool {
@@ -46,15 +60,7 @@ struct ContentView: View {
         GeometryReader { geometry in
             ZStack {
                 // Modern gradient background
-                LinearGradient(
-                    colors: [
-                        Color(NSColor.windowBackgroundColor),
-                        Color(NSColor.windowBackgroundColor).opacity(0.95),
-                        Color(NSColor.controlBackgroundColor).opacity(0.3)
-                    ],
-                    startPoint: .topLeading,
-                    endPoint: .bottomTrailing
-                )
+                PremiumStyle.backgroundGradient
                 .ignoresSafeArea()
                 
                 if hasInput {
@@ -63,16 +69,23 @@ struct ContentView: View {
                         inputFolder: $inputFolder,
                         selectedFiles: $selectedFiles,
                         outputFolder: $outputFolder,
+                        includeSubfolders: $includeSubfolders,
+                        openOutputOnCompletion: $openOutputOnCompletion,
+                        showComparisonOnFirstImage: $showComparisonOnFirstImage,
+                        outputConflictPolicy: $outputConflictPolicy,
                         optimizationPreset: $optimizationPreset,
                         widthString: $widthString,
                         targetFileSize: $targetFileSize,
                         showProMode: $showProMode,
-                        isSmartMode: $isSmartMode,
                         isConverting: $isConverting,
                         progress: $progress,
                         statusMessage: $statusMessage,
+                        showLogs: $showLogs,
                         onStartOptimization: {
-                            await startConversion(isFinalResult: true)
+                            startConversionTask()
+                        },
+                        onCancelOptimization: {
+                            cancelConversion()
                         }
                     )
                     .transition(.asymmetric(
@@ -118,6 +131,46 @@ struct ContentView: View {
             withAnimation(.easeOut(duration: 0.8).delay(0.2)) {
                 showLaunchAnimation = false
             }
+            widthString = storedWidthString
+            targetFileSize = max(1, storedTargetFileSize)
+            optimizationPreset = OptimizationPreset(rawValue: storedOptimizationPreset) ?? .balanced
+            outputConflictPolicy = OutputConflictPolicy(rawValue: storedOutputConflictPolicy) ?? .createCopy
+            if !storedOutputFolderPath.isEmpty, outputFolder == nil {
+                let storedURL = URL(fileURLWithPath: storedOutputFolderPath)
+                if FileManager.default.fileExists(atPath: storedURL.path) {
+                    outputFolder = storedURL
+                } else {
+                    storedOutputFolderPath = ""
+                }
+            }
+            licenseManager.ensureTrialStarted()
+            licenseManager.refreshStatus()
+        }
+        .onChange(of: widthString) { newValue in
+            storedWidthString = newValue
+        }
+        .onChange(of: targetFileSize) { newValue in
+            if newValue < 1 {
+                targetFileSize = 1
+                storedTargetFileSize = 1
+            } else {
+                storedTargetFileSize = newValue
+            }
+        }
+        .onChange(of: optimizationPreset) { newValue in
+            storedOptimizationPreset = newValue.rawValue
+        }
+        .onChange(of: outputFolder) { newValue in
+            storedOutputFolderPath = newValue?.path ?? ""
+        }
+        .onChange(of: outputConflictPolicy) { newValue in
+            storedOutputConflictPolicy = newValue.rawValue
+        }
+        .sheet(isPresented: $showLicenseSheet) {
+            LicenseSheetView(
+                licenseManager: licenseManager,
+                isPresented: $showLicenseSheet
+            )
         }
         .onChange(of: showComparison) { newValue in
             if newValue, 
@@ -162,6 +215,36 @@ struct ContentView: View {
         showComparison = true
     }
     
+    private func startConversionTask() {
+        guard conversionTask == nil, !isConverting else { return }
+        licenseManager.refreshStatus()
+        if !licenseManager.canConvert {
+            appendStatus("[LICENSE] Trial expired. Enter a license to continue.\n")
+            showLicenseSheet = true
+            return
+        }
+        statusMessage = ""
+        conversionTask = Task {
+            await startConversion(isFinalResult: true)
+            await MainActor.run {
+                conversionTask = nil
+            }
+        }
+    }
+    
+    private func cancelConversion() {
+        conversionTask?.cancel()
+        appendStatus("[INFO] Cancellation requested.\n")
+    }
+    
+    private func appendStatus(_ message: String) {
+        statusMessage.append(message)
+        let lines = statusMessage.split(separator: "\n", omittingEmptySubsequences: false)
+        if lines.count > maxLogLines {
+            statusMessage = lines.suffix(maxLogLines).joined(separator: "\n")
+        }
+    }
+    
     // MARK: - Business Logic Functions (to be extracted to ViewModel in next refactor)
     
     private func startConversion(isFinalResult: Bool = true) async {
@@ -176,7 +259,8 @@ struct ContentView: View {
         
         if !selectedFiles.isEmpty {
             // File mode: process only selected files
-            imagesToProcess = selectedFiles
+            var seenFiles = Set<URL>()
+            imagesToProcess = selectedFiles.filter { seenFiles.insert($0).inserted }
             
             // Create output folder based on first file's location
             if let firstFile = selectedFiles.first {
@@ -184,7 +268,7 @@ struct ContentView: View {
                     .appendingPathComponent("optimized-images")
             } else {
                 await MainActor.run {
-                    self.statusMessage.append("[ERROR] No files selected.\n")
+                    self.appendStatus("[ERROR] No files selected.\n")
                     self.isConverting = false
                 }
                 return
@@ -193,7 +277,7 @@ struct ContentView: View {
             // Folder mode: process all images in the folder
             guard let inFolder = inputFolder else {
                 await MainActor.run {
-                    self.statusMessage.append("[ERROR] No input folder selected.\n")
+                    self.appendStatus("[ERROR] No input folder selected.\n")
                     self.isConverting = false
                 }
                 return
@@ -206,35 +290,68 @@ struct ContentView: View {
             // Get all image files in input folder
             do {
                 let fileManager = FileManager.default
-                let allFiles = try fileManager.contentsOfDirectory(at: inFolder, includingPropertiesForKeys: nil)
-                imagesToProcess = allFiles.filter { url in
-                    let pathExtension = url.pathExtension.lowercased()
-                    return ["jpg", "jpeg", "png", "heic", "tiff", "bmp"].contains(pathExtension)
+                if includeSubfolders {
+                    let enumerator = fileManager.enumerator(
+                        at: inFolder,
+                        includingPropertiesForKeys: [.isRegularFileKey],
+                        options: [.skipsHiddenFiles]
+                    )
+                    let outputPath = baseOutputFolder.standardizedFileURL.path
+                    imagesToProcess = (enumerator?.compactMap { $0 as? URL } ?? []).filter { url in
+                        if url.standardizedFileURL.path.hasPrefix(outputPath) {
+                            return false
+                        }
+                        let isRegularFile = (try? url.resourceValues(forKeys: [.isRegularFileKey]).isRegularFile) ?? false
+                        guard isRegularFile else {
+                            return false
+                        }
+                        let pathExtension = url.pathExtension.lowercased()
+                        return ["jpg", "jpeg", "png", "heic", "tiff", "bmp"].contains(pathExtension)
+                    }
+                } else {
+                    let allFiles = try fileManager.contentsOfDirectory(at: inFolder, includingPropertiesForKeys: [.isRegularFileKey])
+                    imagesToProcess = allFiles.filter { url in
+                        let isRegularFile = (try? url.resourceValues(forKeys: [.isRegularFileKey]).isRegularFile) ?? false
+                        guard isRegularFile else {
+                            return false
+                        }
+                        let pathExtension = url.pathExtension.lowercased()
+                        return ["jpg", "jpeg", "png", "heic", "tiff", "bmp"].contains(pathExtension)
+                    }
                 }
                 
                 if imagesToProcess.isEmpty {
                     await MainActor.run {
-                        self.statusMessage.append("[INFO] No image files found in selected folder.\n")
+                        self.appendStatus("[INFO] No image files found in selected folder.\n")
                         self.isConverting = false
                     }
-                    return
-                }
+                return
+            }
             } catch {
                 await MainActor.run {
-                    self.statusMessage.append("[ERROR] Failed to read input folder: \(error.localizedDescription)\n")
+                    self.appendStatus("[ERROR] Failed to read input folder: \(error.localizedDescription)\n")
                     self.isConverting = false
                 }
                 return
             }
         }
         
+        lastOutputFolder = baseOutputFolder
+        
         // Process the images
         await processImages(imagesToProcess, outputFolder: baseOutputFolder, isFinalResult: isFinalResult)
         
         await MainActor.run {
             self.isConverting = false
+            if Task.isCancelled {
+                self.appendStatus("[CANCELLED] Batch processing cancelled.\n")
+                return
+            }
             if isFinalResult && !processedImages.isEmpty {
                 self.showSuccessPopup = true
+            }
+            if isFinalResult, openOutputOnCompletion, let folder = lastOutputFolder {
+                NSWorkspace.shared.open(folder)
             }
         }
     }
@@ -247,19 +364,33 @@ struct ContentView: View {
             try fileManager.createDirectory(at: outputFolder, withIntermediateDirectories: true, attributes: nil)
         } catch {
             await MainActor.run {
-                self.statusMessage.append("[ERROR] Failed to create output folder: \(error.localizedDescription)\n")
+                self.appendStatus("[ERROR] Failed to create output folder: \(error.localizedDescription)\n")
+            }
+            return
+        }
+        
+        if !fileManager.isWritableFile(atPath: outputFolder.path) {
+            await MainActor.run {
+                self.appendStatus("[ERROR] Output folder is not writable: \(outputFolder.path)\n")
             }
             return
         }
         
         await MainActor.run {
-            self.statusMessage.append("[INFO] Starting batch conversion of \(imagesToProcess.count) images...\n")
-            self.statusMessage.append("[INFO] Output folder: \(outputFolder.path)\n")
+            self.appendStatus("[INFO] Starting batch conversion of \(imagesToProcess.count) images...\n")
+            self.appendStatus("[INFO] Output folder: \(outputFolder.path)\n")
         }
         
         guard let cwebpPath = findCWebP() else {
             await MainActor.run {
-                self.statusMessage.append("[ERROR] cwebp not found. Please ensure WebP tools are installed.\n")
+                self.appendStatus("[ERROR] cwebp not found. Please ensure WebP tools are installed.\n")
+            }
+            return
+        }
+        
+        guard fileManager.isExecutableFile(atPath: cwebpPath) else {
+            await MainActor.run {
+                self.appendStatus("[ERROR] cwebp is not executable. Please reinstall WebP tools.\n")
             }
             return
         }
@@ -268,37 +399,90 @@ struct ContentView: View {
         let totalImages = imagesToProcess.count
         
         for (index, imageURL) in imagesToProcess.enumerated() {
+            if Task.isCancelled {
+                await MainActor.run {
+                    self.appendStatus("[CANCELLED] Stopped by user.\n")
+                    self.totalSpaceSaved += batchSpaceSaved
+                }
+                return
+            }
+            guard fileManager.fileExists(atPath: imageURL.path) else {
+                await MainActor.run {
+                    self.appendStatus("[ERROR] File not found: \(imageURL.lastPathComponent)\n")
+                }
+                continue
+            }
             let fileName = imageURL.deletingPathExtension().lastPathComponent
-            let outputURL = outputFolder.appendingPathComponent("\(fileName).webp")
+            let baseOutputURL = outputFolder.appendingPathComponent("\(fileName).webp")
+            let outputURL: URL
+            switch outputConflictPolicy {
+            case .createCopy:
+                outputURL = uniqueOutputURL(for: baseOutputURL, fileManager: fileManager)
+            case .overwrite:
+                outputURL = baseOutputURL
+                if fileManager.fileExists(atPath: outputURL.path) {
+                    do {
+                        try fileManager.removeItem(at: outputURL)
+                    } catch {
+                        await MainActor.run {
+                            self.appendStatus("[ERROR] Cannot overwrite \(fileName): \(error.localizedDescription)\n")
+                        }
+                        continue
+                    }
+                }
+            case .skip:
+                if fileManager.fileExists(atPath: baseOutputURL.path) {
+                    await MainActor.run {
+                        self.appendStatus("[INFO] Skipping \(fileName) (already exists).\n")
+                    }
+                    continue
+                }
+                outputURL = baseOutputURL
+            }
             
             await MainActor.run {
                 self.progress = Double(index) / Double(totalImages)
-                self.statusMessage.append("[INFO] Processing \(fileName)...\n")
+                self.appendStatus("[INFO] Processing \(fileName)...\n")
             }
             
-            // Get target width from widthString
-            let _ = Int(widthString) ?? 1600
-            
-            // Analyze image with AI before processing
-            do {
-                let contentType = try await ImageAnalyzer.analyzeImage(NSImage(contentsOfFile: imageURL.path)!)
-                
+            guard let inputImage = NSImage(contentsOfFile: imageURL.path) else {
                 await MainActor.run {
-                    self.statusMessage.append("[AI] Detected: \(contentType.rawValue.capitalized)\n")
+                    self.appendStatus("[ERROR] Failed to load \(fileName).\n")
                 }
-                
-                // Use AI-recommended quality based on analysis and preset
-                let targetSizeKB = optimizationPreset == .custom ? targetFileSize : optimizationPreset.targetSize
-                
-                // Process the image with AI settings
-                let _ = await optimizeImage(
-                    inputPath: imageURL.path,
-                    outputPath: outputURL.path,
-                    targetSize: targetSizeKB,
-                    cwebpPath: cwebpPath
-                )
-                
-                // Load and compare images for the UI
+                continue
+            }
+            
+            var contentType: ImageContentType = .photo
+            do {
+                contentType = try await ImageAnalyzer.analyzeImage(inputImage)
+                await MainActor.run {
+                    self.appendStatus("[AI] Detected: \(contentType.rawValue.capitalized)\n")
+                }
+            } catch {
+                await MainActor.run {
+                    self.appendStatus("[WARN] Vision analysis failed for \(fileName): \(error.localizedDescription)\n")
+                }
+            }
+            
+            // Use AI-recommended quality based on analysis and preset
+            let targetSizeKB = max(1, optimizationPreset == .custom ? targetFileSize : optimizationPreset.targetSize)
+            
+            // Process the image with AI settings
+            let _ = await optimizeImage(
+                inputPath: imageURL.path,
+                outputPath: outputURL.path,
+                targetSize: targetSizeKB,
+                cwebpPath: cwebpPath
+            )
+            
+            // Load and compare images for the UI
+            do {
+                guard fileManager.fileExists(atPath: outputURL.path) else {
+                    await MainActor.run {
+                        self.appendStatus("[ERROR] Failed to create output for \(fileName).\n")
+                    }
+                    continue
+                }
                 if let (originalImage, optimizedImage, finalQuality) = try await loadAndCompare(
                     inputPath: imageURL.path,
                     outputPath: outputURL.path
@@ -318,6 +502,9 @@ struct ContentView: View {
                             quality: finalQuality,
                             contentType: contentType
                         ))
+                        if self.processedImages.count > 50 {
+                            self.processedImages.removeFirst(self.processedImages.count - 50)
+                        }
                         
                         // Update current comparison if this is the first image
                         if self.currentComparison == nil {
@@ -326,7 +513,7 @@ struct ContentView: View {
                             self.currentAnalysis = (contentType, finalQuality)
                             
                             // Create and show comparison window for the first image
-                            if self.windowManager.comparisonWindow == nil {
+                            if self.windowManager.comparisonWindow == nil, self.showComparisonOnFirstImage {
                                 let window = self.windowManager.createComparisonWindow(content: 
                                     ComparisonImagesView(
                                         originalImage: originalImage,
@@ -349,13 +536,16 @@ struct ContentView: View {
                         }
                         
                         let reduction = Int64.calculateReduction(original: originalSize, optimized: optimizedSize)
-                        self.statusMessage.append("[SUCCESS] \(fileName): \(reduction)% smaller (\(Double(spaceSaved).formatFileSize()) saved)\n")
+                        self.appendStatus("[SUCCESS] \(fileName): \(reduction)% smaller (\(Double(spaceSaved).formatFileSize()) saved)\n")
+                    }
+                } else {
+                    await MainActor.run {
+                        self.appendStatus("[ERROR] Failed to load optimized image for \(fileName).\n")
                     }
                 }
-                
             } catch {
                 await MainActor.run {
-                    self.statusMessage.append("[ERROR] Failed to process \(fileName): \(error.localizedDescription)\n")
+                    self.appendStatus("[ERROR] Failed to process \(fileName): \(error.localizedDescription)\n")
                 }
             }
         }
@@ -363,32 +553,61 @@ struct ContentView: View {
         await MainActor.run {
             self.totalSpaceSaved += batchSpaceSaved
             self.progress = 1.0
-            self.statusMessage.append("[COMPLETE] Batch processing finished. Total saved: \(Double(batchSpaceSaved).formatFileSize())\n")
+            self.appendStatus("[COMPLETE] Batch processing finished. Total saved: \(Double(batchSpaceSaved).formatFileSize())\n")
         }
     }
     
     // MARK: - Utility Functions (to be moved to Services)
     
-    private func shell(_ command: String) -> String {
-        let task = Process()
-        let pipe = Pipe()
+    private func uniqueOutputURL(for url: URL, fileManager: FileManager) -> URL {
+        if !fileManager.fileExists(atPath: url.path) {
+            return url
+        }
         
-        task.standardOutput = pipe
-        task.standardError = pipe
-        task.arguments = ["-c", command]
-        task.launchPath = "/bin/zsh"
-        task.standardInput = nil
+        let baseName = url.deletingPathExtension().lastPathComponent
+        let ext = url.pathExtension
+        var counter = 1
+        var candidate = url
+        
+        while fileManager.fileExists(atPath: candidate.path) {
+            let fileName = ext.isEmpty ? "\(baseName)-\(counter)" : "\(baseName)-\(counter).\(ext)"
+            candidate = url.deletingLastPathComponent()
+                .appendingPathComponent(fileName)
+            counter += 1
+        }
+        
+        return candidate
+    }
+    
+    private struct ProcessResult: Sendable {
+        let stdout: String
+        let stderr: String
+        let exitCode: Int32
+    }
+    
+    nonisolated private func runProcess(executableURL: URL, arguments: [String]) -> ProcessResult? {
+        let task = Process()
+        let stdoutPipe = Pipe()
+        let stderrPipe = Pipe()
+        
+        task.executableURL = executableURL
+        task.arguments = arguments
+        task.standardOutput = stdoutPipe
+        task.standardError = stderrPipe
         
         do {
             try task.run()
-            
-            let data = pipe.fileHandleForReading.readDataToEndOfFile()
-            let output = String(data: data, encoding: .utf8) ?? ""
-            
+            let stdoutData = stdoutPipe.fileHandleForReading.readDataToEndOfFile()
+            let stderrData = stderrPipe.fileHandleForReading.readDataToEndOfFile()
             task.waitUntilExit()
-            return output
+            
+            return ProcessResult(
+                stdout: String(data: stdoutData, encoding: .utf8) ?? "",
+                stderr: String(data: stderrData, encoding: .utf8) ?? "",
+                exitCode: task.terminationStatus
+            )
         } catch {
-            return "Error: \(error.localizedDescription)"
+            return nil
         }
     }
     
@@ -397,6 +616,13 @@ struct ContentView: View {
         if let bundlePath = Bundle.main.path(forResource: "cwebp", ofType: nil) {
             return bundlePath
         }
+        
+        #if SWIFT_PACKAGE
+        // If built via SwiftPM, resources may be in the package resource bundle
+        if let moduleURL = Bundle.module.url(forResource: "cwebp", withExtension: nil) {
+            return moduleURL.path
+        }
+        #endif
         
         // Check common installation paths
         let commonPaths = [
@@ -412,9 +638,14 @@ struct ContentView: View {
         }
         
         // Try to find via which command
-        let whichOutput = shell("which cwebp").trimmingCharacters(in: .whitespacesAndNewlines)
-        if !whichOutput.isEmpty && !whichOutput.contains("not found") && !whichOutput.contains("Error") {
-            return whichOutput
+        if let result = runProcess(
+            executableURL: URL(fileURLWithPath: "/usr/bin/which"),
+            arguments: ["cwebp"]
+        ), result.exitCode == 0 {
+            let whichOutput = result.stdout.trimmingCharacters(in: .whitespacesAndNewlines)
+            if !whichOutput.isEmpty {
+                return whichOutput
+            }
         }
         
         return nil
@@ -428,7 +659,7 @@ struct ContentView: View {
         return await withUnsafeContinuation { continuation in
             DispatchQueue.global(qos: .userInitiated).async {
                 // Get target width
-                let targetWidth = Int(capturedWidthString) ?? 1600
+                let targetWidth = max(0, Int(capturedWidthString) ?? 1600)
                 
                 // Start with AI-recommended quality based on preset
                 var currentQuality = capturedPreset.baseQuality
@@ -437,43 +668,26 @@ struct ContentView: View {
                 
                 let maxAttempts = 5
                 for _ in 1...maxAttempts {
-                    let resizeArgs = targetWidth > 0 ? "-resize \(targetWidth) 0" : ""
-                    let command = "\(cwebpPath) \(resizeArgs) -q \(currentQuality) \"\(inputPath)\" -o \"\(outputPath)\""
-                    
-                    // Create a simple shell execution here since we can't call the main actor method
-                    let task = Process()
-                    let pipe = Pipe()
-                    task.standardOutput = pipe
-                    task.standardError = pipe
-                    task.arguments = ["-c", command]
-                    task.launchPath = "/bin/zsh"
-                    task.standardInput = nil
-                    
+                    let resizeArgs = targetWidth > 0 ? ["-resize", "\(targetWidth)", "0"] : []
+                    let arguments = resizeArgs + ["-q", "\(currentQuality)", inputPath, "-o", outputPath]
+                    let executableURL = URL(fileURLWithPath: cwebpPath)
+                    var didSucceed = false
+
                     do {
-                        try task.run()
-                        let data = pipe.fileHandleForReading.readDataToEndOfFile()
-                        let output = String(data: data, encoding: .utf8) ?? ""
-                        task.waitUntilExit()
-                        
-                        if output.contains("Error") {
-                            // If error, try without resize
-                            let fallbackCommand = "\(cwebpPath) -q \(currentQuality) \"\(inputPath)\" -o \"\(outputPath)\""
-                            let fallbackTask = Process()
-                            let fallbackPipe = Pipe()
-                            fallbackTask.standardOutput = fallbackPipe
-                            fallbackTask.standardError = fallbackPipe
-                            fallbackTask.arguments = ["-c", fallbackCommand]
-                            fallbackTask.launchPath = "/bin/zsh"
-                            fallbackTask.standardInput = nil
-                            
-                            try fallbackTask.run()
-                            let fallbackData = fallbackPipe.fileHandleForReading.readDataToEndOfFile()
-                            let fallbackOutput = String(data: fallbackData, encoding: .utf8) ?? ""
-                            fallbackTask.waitUntilExit()
-                            
-                            if fallbackOutput.contains("Error") {
-                                continue
-                            }
+                        if let result = runProcess(executableURL: executableURL, arguments: arguments),
+                           result.exitCode == 0 {
+                            didSucceed = true
+                        } else if !resizeArgs.isEmpty,
+                                  let fallbackResult = runProcess(
+                                    executableURL: executableURL,
+                                    arguments: ["-q", "\(currentQuality)", inputPath, "-o", outputPath]
+                                  ),
+                                  fallbackResult.exitCode == 0 {
+                            didSucceed = true
+                        }
+
+                        if !didSucceed {
+                            continue
                         }
                         
                         // Check file size
@@ -512,7 +726,7 @@ struct ContentView: View {
         let avgSize = results.map(\.size).reduce(0, +) / Double(results.count)
         
         await MainActor.run {
-            self.statusMessage.append("[ANALYTICS] Avg Quality: \(avgQuality)%, Avg Size: \(String(format: "%.1f", avgSize))KB\n")
+            self.appendStatus("[ANALYTICS] Avg Quality: \(avgQuality)%, Avg Size: \(String(format: "%.1f", avgSize))KB\n")
         }
     }
     
@@ -530,8 +744,13 @@ struct ContentView: View {
                     let originalSize = try FileManager.default.attributesOfItem(atPath: inputPath)[.size] as? Int64 ?? 0
                     let optimizedSize = try FileManager.default.attributesOfItem(atPath: outputPath)[.size] as? Int64 ?? 0
                     
-                    let compressionRatio = Float(optimizedSize) / Float(originalSize)
-                    let qualityScore = 1.0 - compressionRatio // Simplified quality metric
+                    let qualityScore: Float
+                    if originalSize > 0 {
+                        let compressionRatio = Float(optimizedSize) / Float(originalSize)
+                        qualityScore = max(0, 1.0 - compressionRatio)
+                    } else {
+                        qualityScore = 0.0
+                    }
                     
                     continuation.resume(returning: (originalImage, optimizedImage, qualityScore))
                 } catch {

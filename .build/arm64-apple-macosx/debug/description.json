@@ -44,7 +44,7 @@
 
   ],
   "swiftCommands" : {
-    "C.Components-arm64-apple-macosx14.0-debug.module" : {
+    "C.Components-arm64-apple-macosx26.0-debug.module" : {
       "executable" : "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc",
       "fileList" : "/Users/damienlarquey/ImageBatchWebPConverter/.build/arm64-apple-macosx/debug/Components.build/sources",
       "importPath" : "/Users/damienlarquey/ImageBatchWebPConverter/.build/arm64-apple-macosx/debug/Modules",
@@ -114,7 +114,9 @@
       "otherArguments" : [
         "-target",
         "arm64-apple-macosx13.0",
+        "-incremental",
         "-enable-batch-mode",
+        "-serialize-diagnostics",
         "-index-store-path",
         "/Users/damienlarquey/ImageBatchWebPConverter/.build/arm64-apple-macosx/debug/index/store",
         "-Onone",
@@ -122,20 +124,25 @@
         "-j10",
         "-DSWIFT_PACKAGE",
         "-DDEBUG",
+        "-DSWIFT_MODULE_RESOURCE_BUNDLE_UNAVAILABLE",
         "-module-cache-path",
         "/Users/damienlarquey/ImageBatchWebPConverter/.build/arm64-apple-macosx/debug/ModuleCache",
         "-parseable-output",
         "-parse-as-library",
         "-emit-objc-header",
         "-emit-objc-header-path",
-        "/Users/damienlarquey/ImageBatchWebPConverter/.build/arm64-apple-macosx/debug/Components.build/Components-Swift.h",
+        "/Users/damienlarquey/ImageBatchWebPConverter/.build/arm64-apple-macosx/debug/Components.build/include/Components-Swift.h",
         "-color-diagnostics",
         "-swift-version",
         "5",
+        "-plugin-path",
+        "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing",
         "-sdk",
-        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX15.2.sdk",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.2.sdk",
         "-F",
         "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks",
+        "-F",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/PrivateFrameworks",
         "-I",
         "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib",
         "-L",
@@ -144,11 +151,15 @@
         "-Xcc",
         "-isysroot",
         "-Xcc",
-        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX15.2.sdk",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.2.sdk",
         "-Xcc",
         "-F",
         "-Xcc",
         "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks",
+        "-Xcc",
+        "-F",
+        "-Xcc",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/PrivateFrameworks",
         "-Xcc",
         "-fPIC",
         "-Xcc",
@@ -209,7 +220,7 @@
       "tempsPath" : "/Users/damienlarquey/ImageBatchWebPConverter/.build/arm64-apple-macosx/debug/Components.build",
       "wholeModuleOptimization" : false
     },
-    "C.ImageBatchWebPConverter-arm64-apple-macosx14.0-debug.module" : {
+    "C.ImageBatchWebPConverter-arm64-apple-macosx26.0-debug.module" : {
       "executable" : "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc",
       "fileList" : "/Users/damienlarquey/ImageBatchWebPConverter/.build/arm64-apple-macosx/debug/ImageBatchWebPConverter.build/sources",
       "importPath" : "/Users/damienlarquey/ImageBatchWebPConverter/.build/arm64-apple-macosx/debug/Modules",
@@ -276,7 +287,19 @@
         },
         {
           "kind" : "file",
+          "name" : "/Users/damienlarquey/ImageBatchWebPConverter/Sources/ImageBatchWebPConverter/Views/LicenseSheetView.swift"
+        },
+        {
+          "kind" : "file",
           "name" : "/Users/damienlarquey/ImageBatchWebPConverter/Sources/ImageBatchWebPConverter/Views/OnboardingView.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/damienlarquey/ImageBatchWebPConverter/Sources/ImageBatchWebPConverter/Views/OutputSettingsView.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/damienlarquey/ImageBatchWebPConverter/Sources/ImageBatchWebPConverter/Views/PremiumStyle.swift"
         },
         {
           "kind" : "file",
@@ -320,7 +343,7 @@
         },
         {
           "kind" : "virtual",
-          "name" : "<ImageBatchWebPConverter-arm64-apple-macosx14.0-debug.module-resources>"
+          "name" : "<ImageBatchWebPConverter-arm64-apple-macosx26.0-debug.module-resources>"
         },
         {
           "kind" : "file",
@@ -358,7 +381,10 @@
         "/Users/damienlarquey/ImageBatchWebPConverter/.build/arm64-apple-macosx/debug/ImageBatchWebPConverter.build/EnhancedProgressView.swift.o",
         "/Users/damienlarquey/ImageBatchWebPConverter/.build/arm64-apple-macosx/debug/ImageBatchWebPConverter.build/HeroInterfaceView.swift.o",
         "/Users/damienlarquey/ImageBatchWebPConverter/.build/arm64-apple-macosx/debug/ImageBatchWebPConverter.build/HistoryPanelView.swift.o",
+        "/Users/damienlarquey/ImageBatchWebPConverter/.build/arm64-apple-macosx/debug/ImageBatchWebPConverter.build/LicenseSheetView.swift.o",
         "/Users/damienlarquey/ImageBatchWebPConverter/.build/arm64-apple-macosx/debug/ImageBatchWebPConverter.build/OnboardingView.swift.o",
+        "/Users/damienlarquey/ImageBatchWebPConverter/.build/arm64-apple-macosx/debug/ImageBatchWebPConverter.build/OutputSettingsView.swift.o",
+        "/Users/damienlarquey/ImageBatchWebPConverter/.build/arm64-apple-macosx/debug/ImageBatchWebPConverter.build/PremiumStyle.swift.o",
         "/Users/damienlarquey/ImageBatchWebPConverter/.build/arm64-apple-macosx/debug/ImageBatchWebPConverter.build/PresetsManager.swift.o",
         "/Users/damienlarquey/ImageBatchWebPConverter/.build/arm64-apple-macosx/debug/ImageBatchWebPConverter.build/ProcessingInterfaceView.swift.o",
         "/Users/damienlarquey/ImageBatchWebPConverter/.build/arm64-apple-macosx/debug/ImageBatchWebPConverter.build/ProcessingLogView.swift.o",
@@ -372,7 +398,9 @@
       "otherArguments" : [
         "-target",
         "arm64-apple-macosx13.0",
+        "-incremental",
         "-enable-batch-mode",
+        "-serialize-diagnostics",
         "-index-store-path",
         "/Users/damienlarquey/ImageBatchWebPConverter/.build/arm64-apple-macosx/debug/index/store",
         "-Onone",
@@ -380,6 +408,7 @@
         "-j10",
         "-DSWIFT_PACKAGE",
         "-DDEBUG",
+        "-DSWIFT_MODULE_RESOURCE_BUNDLE_AVAILABLE",
         "-module-cache-path",
         "/Users/damienlarquey/ImageBatchWebPConverter/.build/arm64-apple-macosx/debug/ModuleCache",
         "-parseable-output",
@@ -390,10 +419,14 @@
         "-color-diagnostics",
         "-swift-version",
         "5",
+        "-plugin-path",
+        "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing",
         "-sdk",
-        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX15.2.sdk",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.2.sdk",
         "-F",
         "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks",
+        "-F",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/PrivateFrameworks",
         "-I",
         "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib",
         "-L",
@@ -402,11 +435,15 @@
         "-Xcc",
         "-isysroot",
         "-Xcc",
-        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX15.2.sdk",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.2.sdk",
         "-Xcc",
         "-F",
         "-Xcc",
         "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks",
+        "-Xcc",
+        "-F",
+        "-Xcc",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/PrivateFrameworks",
         "-Xcc",
         "-fPIC",
         "-Xcc",
@@ -478,7 +515,19 @@
         },
         {
           "kind" : "file",
+          "name" : "/Users/damienlarquey/ImageBatchWebPConverter/.build/arm64-apple-macosx/debug/ImageBatchWebPConverter.build/LicenseSheetView.swift.o"
+        },
+        {
+          "kind" : "file",
           "name" : "/Users/damienlarquey/ImageBatchWebPConverter/.build/arm64-apple-macosx/debug/ImageBatchWebPConverter.build/OnboardingView.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/damienlarquey/ImageBatchWebPConverter/.build/arm64-apple-macosx/debug/ImageBatchWebPConverter.build/OutputSettingsView.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/damienlarquey/ImageBatchWebPConverter/.build/arm64-apple-macosx/debug/ImageBatchWebPConverter.build/PremiumStyle.swift.o"
         },
         {
           "kind" : "file",
@@ -538,7 +587,10 @@
         "/Users/damienlarquey/ImageBatchWebPConverter/Sources/ImageBatchWebPConverter/Views/EnhancedProgressView.swift",
         "/Users/damienlarquey/ImageBatchWebPConverter/Sources/ImageBatchWebPConverter/Views/HeroInterfaceView.swift",
         "/Users/damienlarquey/ImageBatchWebPConverter/Sources/ImageBatchWebPConverter/Views/HistoryPanelView.swift",
+        "/Users/damienlarquey/ImageBatchWebPConverter/Sources/ImageBatchWebPConverter/Views/LicenseSheetView.swift",
         "/Users/damienlarquey/ImageBatchWebPConverter/Sources/ImageBatchWebPConverter/Views/OnboardingView.swift",
+        "/Users/damienlarquey/ImageBatchWebPConverter/Sources/ImageBatchWebPConverter/Views/OutputSettingsView.swift",
+        "/Users/damienlarquey/ImageBatchWebPConverter/Sources/ImageBatchWebPConverter/Views/PremiumStyle.swift",
         "/Users/damienlarquey/ImageBatchWebPConverter/Sources/ImageBatchWebPConverter/Views/PresetsManager.swift",
         "/Users/damienlarquey/ImageBatchWebPConverter/Sources/ImageBatchWebPConverter/Views/ProcessingInterfaceView.swift",
         "/Users/damienlarquey/ImageBatchWebPConverter/Sources/ImageBatchWebPConverter/Views/ProcessingLogView.swift",
@@ -552,7 +604,7 @@
       "tempsPath" : "/Users/damienlarquey/ImageBatchWebPConverter/.build/arm64-apple-macosx/debug/ImageBatchWebPConverter.build",
       "wholeModuleOptimization" : false
     },
-    "C.Models-arm64-apple-macosx14.0-debug.module" : {
+    "C.Models-arm64-apple-macosx26.0-debug.module" : {
       "executable" : "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc",
       "fileList" : "/Users/damienlarquey/ImageBatchWebPConverter/.build/arm64-apple-macosx/debug/Models.build/sources",
       "importPath" : "/Users/damienlarquey/ImageBatchWebPConverter/.build/arm64-apple-macosx/debug/Modules",
@@ -571,6 +623,10 @@
         },
         {
           "kind" : "file",
+          "name" : "/Users/damienlarquey/ImageBatchWebPConverter/Sources/ImageBatchWebPConverter/Models/OutputConflictPolicy.swift"
+        },
+        {
+          "kind" : "file",
           "name" : "/Users/damienlarquey/ImageBatchWebPConverter/.build/arm64-apple-macosx/debug/swift-version--58304C5D6DBC2206.txt"
         },
         {
@@ -584,12 +640,15 @@
       "objects" : [
         "/Users/damienlarquey/ImageBatchWebPConverter/.build/arm64-apple-macosx/debug/Models.build/ComparisonMode.swift.o",
         "/Users/damienlarquey/ImageBatchWebPConverter/.build/arm64-apple-macosx/debug/Models.build/ImageContentType.swift.o",
-        "/Users/damienlarquey/ImageBatchWebPConverter/.build/arm64-apple-macosx/debug/Models.build/OptimizationPreset.swift.o"
+        "/Users/damienlarquey/ImageBatchWebPConverter/.build/arm64-apple-macosx/debug/Models.build/OptimizationPreset.swift.o",
+        "/Users/damienlarquey/ImageBatchWebPConverter/.build/arm64-apple-macosx/debug/Models.build/OutputConflictPolicy.swift.o"
       ],
       "otherArguments" : [
         "-target",
         "arm64-apple-macosx13.0",
+        "-incremental",
         "-enable-batch-mode",
+        "-serialize-diagnostics",
         "-index-store-path",
         "/Users/damienlarquey/ImageBatchWebPConverter/.build/arm64-apple-macosx/debug/index/store",
         "-Onone",
@@ -597,20 +656,25 @@
         "-j10",
         "-DSWIFT_PACKAGE",
         "-DDEBUG",
+        "-DSWIFT_MODULE_RESOURCE_BUNDLE_UNAVAILABLE",
         "-module-cache-path",
         "/Users/damienlarquey/ImageBatchWebPConverter/.build/arm64-apple-macosx/debug/ModuleCache",
         "-parseable-output",
         "-parse-as-library",
         "-emit-objc-header",
         "-emit-objc-header-path",
-        "/Users/damienlarquey/ImageBatchWebPConverter/.build/arm64-apple-macosx/debug/Models.build/Models-Swift.h",
+        "/Users/damienlarquey/ImageBatchWebPConverter/.build/arm64-apple-macosx/debug/Models.build/include/Models-Swift.h",
         "-color-diagnostics",
         "-swift-version",
         "5",
+        "-plugin-path",
+        "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing",
         "-sdk",
-        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX15.2.sdk",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.2.sdk",
         "-F",
         "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks",
+        "-F",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/PrivateFrameworks",
         "-I",
         "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib",
         "-L",
@@ -619,11 +683,15 @@
         "-Xcc",
         "-isysroot",
         "-Xcc",
-        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX15.2.sdk",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.2.sdk",
         "-Xcc",
         "-F",
         "-Xcc",
         "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks",
+        "-Xcc",
+        "-F",
+        "-Xcc",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/PrivateFrameworks",
         "-Xcc",
         "-fPIC",
         "-Xcc",
@@ -647,6 +715,10 @@
         },
         {
           "kind" : "file",
+          "name" : "/Users/damienlarquey/ImageBatchWebPConverter/.build/arm64-apple-macosx/debug/Models.build/OutputConflictPolicy.swift.o"
+        },
+        {
+          "kind" : "file",
           "name" : "/Users/damienlarquey/ImageBatchWebPConverter/.build/arm64-apple-macosx/debug/Modules/Models.swiftmodule"
         }
       ],
@@ -654,12 +726,13 @@
       "sources" : [
         "/Users/damienlarquey/ImageBatchWebPConverter/Sources/ImageBatchWebPConverter/Models/ComparisonMode.swift",
         "/Users/damienlarquey/ImageBatchWebPConverter/Sources/ImageBatchWebPConverter/Models/ImageContentType.swift",
-        "/Users/damienlarquey/ImageBatchWebPConverter/Sources/ImageBatchWebPConverter/Models/OptimizationPreset.swift"
+        "/Users/damienlarquey/ImageBatchWebPConverter/Sources/ImageBatchWebPConverter/Models/OptimizationPreset.swift",
+        "/Users/damienlarquey/ImageBatchWebPConverter/Sources/ImageBatchWebPConverter/Models/OutputConflictPolicy.swift"
       ],
       "tempsPath" : "/Users/damienlarquey/ImageBatchWebPConverter/.build/arm64-apple-macosx/debug/Models.build",
       "wholeModuleOptimization" : false
     },
-    "C.Utils-arm64-apple-macosx14.0-debug.module" : {
+    "C.Utils-arm64-apple-macosx26.0-debug.module" : {
       "executable" : "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc",
       "fileList" : "/Users/damienlarquey/ImageBatchWebPConverter/.build/arm64-apple-macosx/debug/Utils.build/sources",
       "importPath" : "/Users/damienlarquey/ImageBatchWebPConverter/.build/arm64-apple-macosx/debug/Modules",
@@ -683,6 +756,14 @@
         {
           "kind" : "file",
           "name" : "/Users/damienlarquey/ImageBatchWebPConverter/Sources/ImageBatchWebPConverter/Utils/ImageLoader.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/damienlarquey/ImageBatchWebPConverter/Sources/ImageBatchWebPConverter/Utils/KeychainStore.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/damienlarquey/ImageBatchWebPConverter/Sources/ImageBatchWebPConverter/Utils/LicenseManager.swift"
         },
         {
           "kind" : "file",
@@ -718,6 +799,8 @@
         "/Users/damienlarquey/ImageBatchWebPConverter/.build/arm64-apple-macosx/debug/Utils.build/ImageAnalyzer.swift.o",
         "/Users/damienlarquey/ImageBatchWebPConverter/.build/arm64-apple-macosx/debug/Utils.build/ImageDetails.swift.o",
         "/Users/damienlarquey/ImageBatchWebPConverter/.build/arm64-apple-macosx/debug/Utils.build/ImageLoader.swift.o",
+        "/Users/damienlarquey/ImageBatchWebPConverter/.build/arm64-apple-macosx/debug/Utils.build/KeychainStore.swift.o",
+        "/Users/damienlarquey/ImageBatchWebPConverter/.build/arm64-apple-macosx/debug/Utils.build/LicenseManager.swift.o",
         "/Users/damienlarquey/ImageBatchWebPConverter/.build/arm64-apple-macosx/debug/Utils.build/Utilities.swift.o",
         "/Users/damienlarquey/ImageBatchWebPConverter/.build/arm64-apple-macosx/debug/Utils.build/Utils.swift.o",
         "/Users/damienlarquey/ImageBatchWebPConverter/.build/arm64-apple-macosx/debug/Utils.build/WindowManager.swift.o"
@@ -725,7 +808,9 @@
       "otherArguments" : [
         "-target",
         "arm64-apple-macosx13.0",
+        "-incremental",
         "-enable-batch-mode",
+        "-serialize-diagnostics",
         "-index-store-path",
         "/Users/damienlarquey/ImageBatchWebPConverter/.build/arm64-apple-macosx/debug/index/store",
         "-Onone",
@@ -733,20 +818,25 @@
         "-j10",
         "-DSWIFT_PACKAGE",
         "-DDEBUG",
+        "-DSWIFT_MODULE_RESOURCE_BUNDLE_UNAVAILABLE",
         "-module-cache-path",
         "/Users/damienlarquey/ImageBatchWebPConverter/.build/arm64-apple-macosx/debug/ModuleCache",
         "-parseable-output",
         "-parse-as-library",
         "-emit-objc-header",
         "-emit-objc-header-path",
-        "/Users/damienlarquey/ImageBatchWebPConverter/.build/arm64-apple-macosx/debug/Utils.build/Utils-Swift.h",
+        "/Users/damienlarquey/ImageBatchWebPConverter/.build/arm64-apple-macosx/debug/Utils.build/include/Utils-Swift.h",
         "-color-diagnostics",
         "-swift-version",
         "5",
+        "-plugin-path",
+        "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing",
         "-sdk",
-        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX15.2.sdk",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.2.sdk",
         "-F",
         "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks",
+        "-F",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/PrivateFrameworks",
         "-I",
         "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib",
         "-L",
@@ -755,11 +845,15 @@
         "-Xcc",
         "-isysroot",
         "-Xcc",
-        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX15.2.sdk",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.2.sdk",
         "-Xcc",
         "-F",
         "-Xcc",
         "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks",
+        "-Xcc",
+        "-F",
+        "-Xcc",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/PrivateFrameworks",
         "-Xcc",
         "-fPIC",
         "-Xcc",
@@ -791,6 +885,14 @@
         },
         {
           "kind" : "file",
+          "name" : "/Users/damienlarquey/ImageBatchWebPConverter/.build/arm64-apple-macosx/debug/Utils.build/KeychainStore.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/damienlarquey/ImageBatchWebPConverter/.build/arm64-apple-macosx/debug/Utils.build/LicenseManager.swift.o"
+        },
+        {
+          "kind" : "file",
           "name" : "/Users/damienlarquey/ImageBatchWebPConverter/.build/arm64-apple-macosx/debug/Utils.build/Utilities.swift.o"
         },
         {
@@ -813,6 +915,8 @@
         "/Users/damienlarquey/ImageBatchWebPConverter/Sources/ImageBatchWebPConverter/Utils/ImageAnalyzer.swift",
         "/Users/damienlarquey/ImageBatchWebPConverter/Sources/ImageBatchWebPConverter/Utils/ImageDetails.swift",
         "/Users/damienlarquey/ImageBatchWebPConverter/Sources/ImageBatchWebPConverter/Utils/ImageLoader.swift",
+        "/Users/damienlarquey/ImageBatchWebPConverter/Sources/ImageBatchWebPConverter/Utils/KeychainStore.swift",
+        "/Users/damienlarquey/ImageBatchWebPConverter/Sources/ImageBatchWebPConverter/Utils/LicenseManager.swift",
         "/Users/damienlarquey/ImageBatchWebPConverter/Sources/ImageBatchWebPConverter/Utils/Utilities.swift",
         "/Users/damienlarquey/ImageBatchWebPConverter/Sources/ImageBatchWebPConverter/Utils/Utils.swift",
         "/Users/damienlarquey/ImageBatchWebPConverter/Sources/ImageBatchWebPConverter/Utils/WindowManager.swift"
@@ -831,7 +935,6 @@
       "Components",
       "-package-name",
       "imagebatchwebpconverter",
-      "-incremental",
       "-c",
       "/Users/damienlarquey/ImageBatchWebPConverter/Sources/ImageBatchWebPConverter/Components/AnalysisMetricsBar.swift",
       "/Users/damienlarquey/ImageBatchWebPConverter/Sources/ImageBatchWebPConverter/Components/ComparisonToolbar.swift",
@@ -845,7 +948,9 @@
       "/Users/damienlarquey/ImageBatchWebPConverter/.build/arm64-apple-macosx/debug/Modules",
       "-target",
       "arm64-apple-macosx13.0",
+      "-incremental",
       "-enable-batch-mode",
+      "-serialize-diagnostics",
       "-index-store-path",
       "/Users/damienlarquey/ImageBatchWebPConverter/.build/arm64-apple-macosx/debug/index/store",
       "-Onone",
@@ -853,20 +958,25 @@
       "-j10",
       "-DSWIFT_PACKAGE",
       "-DDEBUG",
+      "-DSWIFT_MODULE_RESOURCE_BUNDLE_UNAVAILABLE",
       "-module-cache-path",
       "/Users/damienlarquey/ImageBatchWebPConverter/.build/arm64-apple-macosx/debug/ModuleCache",
       "-parseable-output",
       "-parse-as-library",
       "-emit-objc-header",
       "-emit-objc-header-path",
-      "/Users/damienlarquey/ImageBatchWebPConverter/.build/arm64-apple-macosx/debug/Components.build/Components-Swift.h",
+      "/Users/damienlarquey/ImageBatchWebPConverter/.build/arm64-apple-macosx/debug/Components.build/include/Components-Swift.h",
       "-color-diagnostics",
       "-swift-version",
       "5",
+      "-plugin-path",
+      "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing",
       "-sdk",
-      "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX15.2.sdk",
+      "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.2.sdk",
       "-F",
       "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks",
+      "-F",
+      "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/PrivateFrameworks",
       "-I",
       "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib",
       "-L",
@@ -875,11 +985,15 @@
       "-Xcc",
       "-isysroot",
       "-Xcc",
-      "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX15.2.sdk",
+      "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.2.sdk",
       "-Xcc",
       "-F",
       "-Xcc",
       "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks",
+      "-Xcc",
+      "-F",
+      "-Xcc",
+      "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/PrivateFrameworks",
       "-Xcc",
       "-fPIC",
       "-Xcc",
@@ -895,7 +1009,6 @@
       "ImageBatchWebPConverter",
       "-package-name",
       "imagebatchwebpconverter",
-      "-incremental",
       "-c",
       "/Users/damienlarquey/ImageBatchWebPConverter/Sources/ImageBatchWebPConverter/App.swift",
       "/Users/damienlarquey/ImageBatchWebPConverter/Sources/ImageBatchWebPConverter/AppDelegate.swift",
@@ -912,7 +1025,10 @@
       "/Users/damienlarquey/ImageBatchWebPConverter/Sources/ImageBatchWebPConverter/Views/EnhancedProgressView.swift",
       "/Users/damienlarquey/ImageBatchWebPConverter/Sources/ImageBatchWebPConverter/Views/HeroInterfaceView.swift",
       "/Users/damienlarquey/ImageBatchWebPConverter/Sources/ImageBatchWebPConverter/Views/HistoryPanelView.swift",
+      "/Users/damienlarquey/ImageBatchWebPConverter/Sources/ImageBatchWebPConverter/Views/LicenseSheetView.swift",
       "/Users/damienlarquey/ImageBatchWebPConverter/Sources/ImageBatchWebPConverter/Views/OnboardingView.swift",
+      "/Users/damienlarquey/ImageBatchWebPConverter/Sources/ImageBatchWebPConverter/Views/OutputSettingsView.swift",
+      "/Users/damienlarquey/ImageBatchWebPConverter/Sources/ImageBatchWebPConverter/Views/PremiumStyle.swift",
       "/Users/damienlarquey/ImageBatchWebPConverter/Sources/ImageBatchWebPConverter/Views/PresetsManager.swift",
       "/Users/damienlarquey/ImageBatchWebPConverter/Sources/ImageBatchWebPConverter/Views/ProcessingInterfaceView.swift",
       "/Users/damienlarquey/ImageBatchWebPConverter/Sources/ImageBatchWebPConverter/Views/ProcessingLogView.swift",
@@ -926,7 +1042,9 @@
       "/Users/damienlarquey/ImageBatchWebPConverter/.build/arm64-apple-macosx/debug/Modules",
       "-target",
       "arm64-apple-macosx13.0",
+      "-incremental",
       "-enable-batch-mode",
+      "-serialize-diagnostics",
       "-index-store-path",
       "/Users/damienlarquey/ImageBatchWebPConverter/.build/arm64-apple-macosx/debug/index/store",
       "-Onone",
@@ -934,6 +1052,7 @@
       "-j10",
       "-DSWIFT_PACKAGE",
       "-DDEBUG",
+      "-DSWIFT_MODULE_RESOURCE_BUNDLE_AVAILABLE",
       "-module-cache-path",
       "/Users/damienlarquey/ImageBatchWebPConverter/.build/arm64-apple-macosx/debug/ModuleCache",
       "-parseable-output",
@@ -944,10 +1063,14 @@
       "-color-diagnostics",
       "-swift-version",
       "5",
+      "-plugin-path",
+      "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing",
       "-sdk",
-      "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX15.2.sdk",
+      "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.2.sdk",
       "-F",
       "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks",
+      "-F",
+      "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/PrivateFrameworks",
       "-I",
       "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib",
       "-L",
@@ -956,11 +1079,15 @@
       "-Xcc",
       "-isysroot",
       "-Xcc",
-      "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX15.2.sdk",
+      "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.2.sdk",
       "-Xcc",
       "-F",
       "-Xcc",
       "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks",
+      "-Xcc",
+      "-F",
+      "-Xcc",
+      "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/PrivateFrameworks",
       "-Xcc",
       "-fPIC",
       "-Xcc",
@@ -976,16 +1103,18 @@
       "Models",
       "-package-name",
       "imagebatchwebpconverter",
-      "-incremental",
       "-c",
       "/Users/damienlarquey/ImageBatchWebPConverter/Sources/ImageBatchWebPConverter/Models/ComparisonMode.swift",
       "/Users/damienlarquey/ImageBatchWebPConverter/Sources/ImageBatchWebPConverter/Models/ImageContentType.swift",
       "/Users/damienlarquey/ImageBatchWebPConverter/Sources/ImageBatchWebPConverter/Models/OptimizationPreset.swift",
+      "/Users/damienlarquey/ImageBatchWebPConverter/Sources/ImageBatchWebPConverter/Models/OutputConflictPolicy.swift",
       "-I",
       "/Users/damienlarquey/ImageBatchWebPConverter/.build/arm64-apple-macosx/debug/Modules",
       "-target",
       "arm64-apple-macosx13.0",
+      "-incremental",
       "-enable-batch-mode",
+      "-serialize-diagnostics",
       "-index-store-path",
       "/Users/damienlarquey/ImageBatchWebPConverter/.build/arm64-apple-macosx/debug/index/store",
       "-Onone",
@@ -993,20 +1122,25 @@
       "-j10",
       "-DSWIFT_PACKAGE",
       "-DDEBUG",
+      "-DSWIFT_MODULE_RESOURCE_BUNDLE_UNAVAILABLE",
       "-module-cache-path",
       "/Users/damienlarquey/ImageBatchWebPConverter/.build/arm64-apple-macosx/debug/ModuleCache",
       "-parseable-output",
       "-parse-as-library",
       "-emit-objc-header",
       "-emit-objc-header-path",
-      "/Users/damienlarquey/ImageBatchWebPConverter/.build/arm64-apple-macosx/debug/Models.build/Models-Swift.h",
+      "/Users/damienlarquey/ImageBatchWebPConverter/.build/arm64-apple-macosx/debug/Models.build/include/Models-Swift.h",
       "-color-diagnostics",
       "-swift-version",
       "5",
+      "-plugin-path",
+      "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing",
       "-sdk",
-      "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX15.2.sdk",
+      "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.2.sdk",
       "-F",
       "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks",
+      "-F",
+      "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/PrivateFrameworks",
       "-I",
       "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib",
       "-L",
@@ -1015,11 +1149,15 @@
       "-Xcc",
       "-isysroot",
       "-Xcc",
-      "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX15.2.sdk",
+      "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.2.sdk",
       "-Xcc",
       "-F",
       "-Xcc",
       "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks",
+      "-Xcc",
+      "-F",
+      "-Xcc",
+      "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/PrivateFrameworks",
       "-Xcc",
       "-fPIC",
       "-Xcc",
@@ -1035,13 +1173,14 @@
       "Utils",
       "-package-name",
       "imagebatchwebpconverter",
-      "-incremental",
       "-c",
       "/Users/damienlarquey/ImageBatchWebPConverter/Sources/ImageBatchWebPConverter/Utils/ColorAnalyzer.swift",
       "/Users/damienlarquey/ImageBatchWebPConverter/Sources/ImageBatchWebPConverter/Utils/ImageAnalysis.swift",
       "/Users/damienlarquey/ImageBatchWebPConverter/Sources/ImageBatchWebPConverter/Utils/ImageAnalyzer.swift",
       "/Users/damienlarquey/ImageBatchWebPConverter/Sources/ImageBatchWebPConverter/Utils/ImageDetails.swift",
       "/Users/damienlarquey/ImageBatchWebPConverter/Sources/ImageBatchWebPConverter/Utils/ImageLoader.swift",
+      "/Users/damienlarquey/ImageBatchWebPConverter/Sources/ImageBatchWebPConverter/Utils/KeychainStore.swift",
+      "/Users/damienlarquey/ImageBatchWebPConverter/Sources/ImageBatchWebPConverter/Utils/LicenseManager.swift",
       "/Users/damienlarquey/ImageBatchWebPConverter/Sources/ImageBatchWebPConverter/Utils/Utilities.swift",
       "/Users/damienlarquey/ImageBatchWebPConverter/Sources/ImageBatchWebPConverter/Utils/Utils.swift",
       "/Users/damienlarquey/ImageBatchWebPConverter/Sources/ImageBatchWebPConverter/Utils/WindowManager.swift",
@@ -1049,7 +1188,9 @@
       "/Users/damienlarquey/ImageBatchWebPConverter/.build/arm64-apple-macosx/debug/Modules",
       "-target",
       "arm64-apple-macosx13.0",
+      "-incremental",
       "-enable-batch-mode",
+      "-serialize-diagnostics",
       "-index-store-path",
       "/Users/damienlarquey/ImageBatchWebPConverter/.build/arm64-apple-macosx/debug/index/store",
       "-Onone",
@@ -1057,20 +1198,25 @@
       "-j10",
       "-DSWIFT_PACKAGE",
       "-DDEBUG",
+      "-DSWIFT_MODULE_RESOURCE_BUNDLE_UNAVAILABLE",
       "-module-cache-path",
       "/Users/damienlarquey/ImageBatchWebPConverter/.build/arm64-apple-macosx/debug/ModuleCache",
       "-parseable-output",
       "-parse-as-library",
       "-emit-objc-header",
       "-emit-objc-header-path",
-      "/Users/damienlarquey/ImageBatchWebPConverter/.build/arm64-apple-macosx/debug/Utils.build/Utils-Swift.h",
+      "/Users/damienlarquey/ImageBatchWebPConverter/.build/arm64-apple-macosx/debug/Utils.build/include/Utils-Swift.h",
       "-color-diagnostics",
       "-swift-version",
       "5",
+      "-plugin-path",
+      "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing",
       "-sdk",
-      "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX15.2.sdk",
+      "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.2.sdk",
       "-F",
       "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks",
+      "-F",
+      "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/PrivateFrameworks",
       "-I",
       "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib",
       "-L",
@@ -1079,11 +1225,15 @@
       "-Xcc",
       "-isysroot",
       "-Xcc",
-      "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX15.2.sdk",
+      "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.2.sdk",
       "-Xcc",
       "-F",
       "-Xcc",
       "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks",
+      "-Xcc",
+      "-F",
+      "-Xcc",
+      "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/PrivateFrameworks",
       "-Xcc",
       "-fPIC",
       "-Xcc",
@@ -1116,6 +1266,11 @@
   },
   "testEntryPointCommands" : {
 
+  },
+  "traitConfiguration" : {
+    "default" : {
+
+    }
   },
   "writeCommands" : {
     "/Users/damienlarquey/ImageBatchWebPConverter/.build/arm64-apple-macosx/debug/Components.build/sources" : {
@@ -1243,7 +1398,19 @@
         },
         {
           "kind" : "file",
+          "name" : "/Users/damienlarquey/ImageBatchWebPConverter/Sources/ImageBatchWebPConverter/Views/LicenseSheetView.swift"
+        },
+        {
+          "kind" : "file",
           "name" : "/Users/damienlarquey/ImageBatchWebPConverter/Sources/ImageBatchWebPConverter/Views/OnboardingView.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/damienlarquey/ImageBatchWebPConverter/Sources/ImageBatchWebPConverter/Views/OutputSettingsView.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/damienlarquey/ImageBatchWebPConverter/Sources/ImageBatchWebPConverter/Views/PremiumStyle.swift"
         },
         {
           "kind" : "file",
@@ -1385,7 +1552,19 @@
         },
         {
           "kind" : "file",
+          "name" : "/Users/damienlarquey/ImageBatchWebPConverter/.build/arm64-apple-macosx/debug/ImageBatchWebPConverter.build/LicenseSheetView.swift.o"
+        },
+        {
+          "kind" : "file",
           "name" : "/Users/damienlarquey/ImageBatchWebPConverter/.build/arm64-apple-macosx/debug/ImageBatchWebPConverter.build/OnboardingView.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/damienlarquey/ImageBatchWebPConverter/.build/arm64-apple-macosx/debug/ImageBatchWebPConverter.build/OutputSettingsView.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/damienlarquey/ImageBatchWebPConverter/.build/arm64-apple-macosx/debug/ImageBatchWebPConverter.build/PremiumStyle.swift.o"
         },
         {
           "kind" : "file",
@@ -1437,6 +1616,10 @@
         },
         {
           "kind" : "file",
+          "name" : "/Users/damienlarquey/ImageBatchWebPConverter/.build/arm64-apple-macosx/debug/Models.build/OutputConflictPolicy.swift.o"
+        },
+        {
+          "kind" : "file",
           "name" : "/Users/damienlarquey/ImageBatchWebPConverter/.build/arm64-apple-macosx/debug/Utils.build/ColorAnalyzer.swift.o"
         },
         {
@@ -1454,6 +1637,14 @@
         {
           "kind" : "file",
           "name" : "/Users/damienlarquey/ImageBatchWebPConverter/.build/arm64-apple-macosx/debug/Utils.build/ImageLoader.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/damienlarquey/ImageBatchWebPConverter/.build/arm64-apple-macosx/debug/Utils.build/KeychainStore.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/damienlarquey/ImageBatchWebPConverter/.build/arm64-apple-macosx/debug/Utils.build/LicenseManager.swift.o"
         },
         {
           "kind" : "file",
@@ -1488,23 +1679,13 @@
         {
           "kind" : "file",
           "name" : "/Users/damienlarquey/ImageBatchWebPConverter/Sources/ImageBatchWebPConverter/Models/OptimizationPreset.swift"
-        }
-      ],
-      "outputFilePath" : "/Users/damienlarquey/ImageBatchWebPConverter/.build/arm64-apple-macosx/debug/Models.build/sources"
-    },
-    "/Users/damienlarquey/ImageBatchWebPConverter/.build/arm64-apple-macosx/debug/swift-version--58304C5D6DBC2206.txt" : {
-      "alwaysOutOfDate" : true,
-      "inputs" : [
-        {
-          "kind" : "virtual",
-          "name" : "<swift-get-version>"
         },
         {
           "kind" : "file",
-          "name" : "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc"
+          "name" : "/Users/damienlarquey/ImageBatchWebPConverter/Sources/ImageBatchWebPConverter/Models/OutputConflictPolicy.swift"
         }
       ],
-      "outputFilePath" : "/Users/damienlarquey/ImageBatchWebPConverter/.build/arm64-apple-macosx/debug/swift-version--58304C5D6DBC2206.txt"
+      "outputFilePath" : "/Users/damienlarquey/ImageBatchWebPConverter/.build/arm64-apple-macosx/debug/Models.build/sources"
     },
     "/Users/damienlarquey/ImageBatchWebPConverter/.build/arm64-apple-macosx/debug/Utils.build/sources" : {
       "alwaysOutOfDate" : false,
@@ -1535,6 +1716,14 @@
         },
         {
           "kind" : "file",
+          "name" : "/Users/damienlarquey/ImageBatchWebPConverter/Sources/ImageBatchWebPConverter/Utils/KeychainStore.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/damienlarquey/ImageBatchWebPConverter/Sources/ImageBatchWebPConverter/Utils/LicenseManager.swift"
+        },
+        {
+          "kind" : "file",
           "name" : "/Users/damienlarquey/ImageBatchWebPConverter/Sources/ImageBatchWebPConverter/Utils/Utilities.swift"
         },
         {
@@ -1547,6 +1736,20 @@
         }
       ],
       "outputFilePath" : "/Users/damienlarquey/ImageBatchWebPConverter/.build/arm64-apple-macosx/debug/Utils.build/sources"
+    },
+    "/Users/damienlarquey/ImageBatchWebPConverter/.build/arm64-apple-macosx/debug/swift-version--58304C5D6DBC2206.txt" : {
+      "alwaysOutOfDate" : true,
+      "inputs" : [
+        {
+          "kind" : "virtual",
+          "name" : "<swift-get-version>"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc"
+        }
+      ],
+      "outputFilePath" : "/Users/damienlarquey/ImageBatchWebPConverter/.build/arm64-apple-macosx/debug/swift-version--58304C5D6DBC2206.txt"
     }
   }
 }

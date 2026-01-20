@@ -21,7 +21,10 @@
 /Users/damienlarquey/ImageBatchWebPConverter/.build/arm64-apple-macosx/debug/ImageBatchWebPConverter.build/HeroInterfaceView.swift.o
 /Users/damienlarquey/ImageBatchWebPConverter/.build/arm64-apple-macosx/debug/ImageBatchWebPConverter.build/HistoryPanelView.swift.o
 /Users/damienlarquey/ImageBatchWebPConverter/.build/arm64-apple-macosx/debug/ImageBatchWebPConverter.build/ImageComparisonView.swift.o
+/Users/damienlarquey/ImageBatchWebPConverter/.build/arm64-apple-macosx/debug/ImageBatchWebPConverter.build/LicenseSheetView.swift.o
 /Users/damienlarquey/ImageBatchWebPConverter/.build/arm64-apple-macosx/debug/ImageBatchWebPConverter.build/OnboardingView.swift.o
+/Users/damienlarquey/ImageBatchWebPConverter/.build/arm64-apple-macosx/debug/ImageBatchWebPConverter.build/OutputSettingsView.swift.o
+/Users/damienlarquey/ImageBatchWebPConverter/.build/arm64-apple-macosx/debug/ImageBatchWebPConverter.build/PremiumStyle.swift.o
 /Users/damienlarquey/ImageBatchWebPConverter/.build/arm64-apple-macosx/debug/ImageBatchWebPConverter.build/PresetsManager.swift.o
 /Users/damienlarquey/ImageBatchWebPConverter/.build/arm64-apple-macosx/debug/ImageBatchWebPConverter.build/ProcessingInterfaceView.swift.o
 /Users/damienlarquey/ImageBatchWebPConverter/.build/arm64-apple-macosx/debug/ImageBatchWebPConverter.build/ProcessingLogView.swift.o
@@ -34,11 +37,14 @@
 /Users/damienlarquey/ImageBatchWebPConverter/.build/arm64-apple-macosx/debug/Models.build/ComparisonMode.swift.o
 /Users/damienlarquey/ImageBatchWebPConverter/.build/arm64-apple-macosx/debug/Models.build/ImageContentType.swift.o
 /Users/damienlarquey/ImageBatchWebPConverter/.build/arm64-apple-macosx/debug/Models.build/OptimizationPreset.swift.o
+/Users/damienlarquey/ImageBatchWebPConverter/.build/arm64-apple-macosx/debug/Models.build/OutputConflictPolicy.swift.o
 /Users/damienlarquey/ImageBatchWebPConverter/.build/arm64-apple-macosx/debug/Utils.build/ColorAnalyzer.swift.o
 /Users/damienlarquey/ImageBatchWebPConverter/.build/arm64-apple-macosx/debug/Utils.build/ImageAnalysis.swift.o
 /Users/damienlarquey/ImageBatchWebPConverter/.build/arm64-apple-macosx/debug/Utils.build/ImageAnalyzer.swift.o
 /Users/damienlarquey/ImageBatchWebPConverter/.build/arm64-apple-macosx/debug/Utils.build/ImageDetails.swift.o
 /Users/damienlarquey/ImageBatchWebPConverter/.build/arm64-apple-macosx/debug/Utils.build/ImageLoader.swift.o
+/Users/damienlarquey/ImageBatchWebPConverter/.build/arm64-apple-macosx/debug/Utils.build/KeychainStore.swift.o
+/Users/damienlarquey/ImageBatchWebPConverter/.build/arm64-apple-macosx/debug/Utils.build/LicenseManager.swift.o
 /Users/damienlarquey/ImageBatchWebPConverter/.build/arm64-apple-macosx/debug/Utils.build/Utilities.swift.o
 /Users/damienlarquey/ImageBatchWebPConverter/.build/arm64-apple-macosx/debug/Utils.build/Utils.swift.o
 /Users/damienlarquey/ImageBatchWebPConverter/.build/arm64-apple-macosx/debug/Utils.build/WindowManager.swift.o

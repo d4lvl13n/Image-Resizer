@@ -20,12 +20,13 @@ struct HistoryPanelView: View {
         VStack(alignment: .leading, spacing: 12) {
             HStack {
                 Text("Recent")
-                    .font(.title2)
+                    .font(.system(size: 16, weight: .semibold, design: .rounded))
                 Spacer()
                 Button("View All") {
                     // Could open a dedicated history window
                 }
-                .font(.subheadline)
+                .font(.system(size: 12, weight: .medium, design: .rounded))
+                .foregroundStyle(PremiumStyle.accent)
             }
             
             ScrollView(.horizontal, showsIndicators: false) {
@@ -40,7 +41,7 @@ struct HistoryPanelView: View {
         .padding(16)
         .frame(width: 320)
         .background(
-            RoundedRectangle(cornerRadius: 16).fill(historyMaterial)
+            PremiumStyle.cardBackground(cornerRadius: 16)
         )
     }
     
@@ -56,7 +57,7 @@ struct HistoryPanelView: View {
                     .clipShape(RoundedRectangle(cornerRadius: 8))
                 
                 Text("\(Int64.calculateReduction(original: image.originalSize, optimized: image.optimizedSize))%")
-                    .font(.caption2)
+                    .font(.system(size: 11, weight: .medium, design: .rounded))
                     .foregroundColor(.green)
             }
         }
@@ -69,13 +70,6 @@ struct HistoryPanelView: View {
         }
     }
     
-    private var historyMaterial: AnyShapeStyle {
-        if #available(macOS 12.0, *) {
-            return AnyShapeStyle(Material.ultraThinMaterial)
-        } else {
-            return AnyShapeStyle(Color(NSColor.windowBackgroundColor))
-        }
-    }
 }
 
 #Preview {
