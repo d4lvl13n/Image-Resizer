@@ -30,22 +30,16 @@ public struct ImageView: View {
                     .foregroundColor(.secondary)
                     .padding(.horizontal, 12)
                     .padding(.vertical, 6)
-                    .background(
+                    .background {
                         if #available(macOS 12.0, *) {
-                            Material.regularMaterial
+                            Capsule().fill(Material.regularMaterial)
                         } else {
-                            Color(NSColor.controlBackgroundColor)
-                        }, in: Capsule()
-                    )
+                            Capsule().fill(Color(NSColor.controlBackgroundColor))
+                        }
+                    }
             }
             .padding(16)
-            .background(
-                if #available(macOS 12.0, *) {
-                    Material.ultraThinMaterial
-                } else {
-                    Color(NSColor.windowBackgroundColor)
-                }
-            )
+            .background(headerMaterial)
             
             // Image container
             GeometryReader { geometry in
@@ -59,14 +53,24 @@ public struct ImageView: View {
                         )
                         .clipShape(RoundedRectangle(cornerRadius: 8))
                 }
-                .background(
-                    if #available(macOS 12.0, *) {
-                        Material.regularMaterial
-                    } else {
-                        Color(NSColor.controlBackgroundColor)
-                    }
-                )
+                .background(containerMaterial)
             }
+        }
+    }
+    
+    private var headerMaterial: AnyShapeStyle {
+        if #available(macOS 12.0, *) {
+            return AnyShapeStyle(Material.ultraThinMaterial)
+        } else {
+            return AnyShapeStyle(Color(NSColor.windowBackgroundColor))
+        }
+    }
+    
+    private var containerMaterial: AnyShapeStyle {
+        if #available(macOS 12.0, *) {
+            return AnyShapeStyle(Material.regularMaterial)
+        } else {
+            return AnyShapeStyle(Color(NSColor.controlBackgroundColor))
         }
     }
 } 

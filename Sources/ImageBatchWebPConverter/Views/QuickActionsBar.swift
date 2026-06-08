@@ -3,7 +3,6 @@ import Models
 
 struct QuickActionsBar: View {
     @Binding var widthString: String
-    @Binding var isSmartMode: Bool
     @Binding var optimizationPreset: OptimizationPreset
     let onConvert: () -> Void
     
@@ -32,32 +31,18 @@ struct QuickActionsBar: View {
             Divider()
                 .frame(height: 20)
             
-            // Quick optimization toggle
-            Button(action: { isSmartMode.toggle() }) {
-                HStack(spacing: 6) {
-                    Image(systemName: isSmartMode ? "sparkles" : "sparkles.slash")
-                        .symbolRenderingMode(.hierarchical)
-                        .foregroundStyle(isSmartMode ? .blue : .gray)
-                    Text(isSmartMode ? "Smart ON" : "Smart OFF")
-                        .font(.caption)
-                }
-            }
-            .buttonStyle(.accessoryBar)
-            
             // Quick preset selector
-            if isSmartMode {
-                Menu {
-                    ForEach(OptimizationPreset.allCases, id: \.self) { preset in
-                        Button(action: { optimizationPreset = preset }) {
-                            Label(preset.name, systemImage: preset == optimizationPreset ? "checkmark" : "")
-                        }
+            Menu {
+                ForEach(OptimizationPreset.allCases, id: \.self) { preset in
+                    Button(action: { optimizationPreset = preset }) {
+                        Label(preset.name, systemImage: preset == optimizationPreset ? "checkmark" : "")
                     }
-                } label: {
-                    Label(optimizationPreset.name, systemImage: "slider.horizontal.3")
                 }
-                .menuStyle(.borderlessButton)
-                .fixedSize()
+            } label: {
+                Label(optimizationPreset.name, systemImage: "slider.horizontal.3")
             }
+            .menuStyle(.borderlessButton)
+            .fixedSize()
             
             Spacer()
             

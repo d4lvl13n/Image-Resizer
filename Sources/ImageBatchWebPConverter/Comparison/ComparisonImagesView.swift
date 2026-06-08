@@ -74,11 +74,7 @@ public struct ComparisonImagesView: View {
                             .buttonStyle(.plain)
                             .padding(8)
                             .background(
-                                if #available(macOS 12.0, *) {
-                                    .ultraThinMaterial
-                                } else {
-                                    Color(NSColor.controlBackgroundColor)
-                                }, in: Circle()
+                                Circle().fill(closeButtonMaterial)
                             )
                             
                             Spacer()
@@ -93,11 +89,7 @@ public struct ComparisonImagesView: View {
                             .pickerStyle(.segmented)
                             .frame(width: 200)
                             .background(
-                                if #available(macOS 12.0, *) {
-                                    .regularMaterial
-                                } else {
-                                    Color(NSColor.controlBackgroundColor)
-                                }, in: Capsule()
+                                Capsule().fill(pickerMaterial)
                             )
                             
                             Spacer()
@@ -112,11 +104,7 @@ public struct ComparisonImagesView: View {
                                 .buttonStyle(.plain)
                                 .padding(8)
                                 .background(
-                                    if #available(macOS 12.0, *) {
-                                        .ultraThinMaterial
-                                    } else {
-                                        Color(NSColor.controlBackgroundColor)
-                                    }, in: Circle()
+                                    Circle().fill(buttonMaterial)
                                 )
                                 
                                 // Fullscreen button
@@ -128,22 +116,12 @@ public struct ComparisonImagesView: View {
                                 .buttonStyle(.plain)
                                 .padding(8)
                                 .background(
-                                    if #available(macOS 12.0, *) {
-                                        .ultraThinMaterial
-                                    } else {
-                                        Color(NSColor.controlBackgroundColor)
-                                    }, in: Circle()
+                                    Circle().fill(buttonMaterial)
                                 )
                             }
                         }
                         .padding(20)
-                        .background(
-                            if #available(macOS 12.0, *) {
-                                .ultraThinMaterial
-                            } else {
-                                Color(NSColor.windowBackgroundColor)
-                            }
-                        )
+                        .background(headerMaterial)
                         
                         // Add the statistics panel as a sheet
                         .sheet(isPresented: $showStatistics) {
@@ -168,24 +146,12 @@ public struct ComparisonImagesView: View {
                                     label: "Original",
                                     zoomLevel: zoomLevel
                                 )
-                                .background(
-                                    if #available(macOS 12.0, *) {
-                                        .regularMaterial
-                                    } else {
-                                        Color(NSColor.controlBackgroundColor)
-                                    }
-                                )
+                                .background(imageBackgroundMaterial)
                                 .clipShape(RoundedRectangle(cornerRadius: 0))
                                 
                                 // Modern divider
                                 Rectangle()
-                                    .fill(
-                                        if #available(macOS 12.0, *) {
-                                            .ultraThinMaterial
-                                        } else {
-                                            Color(NSColor.separatorColor)
-                                        }
-                                    )
+                                    .fill(dividerMaterial)
                                     .frame(width: 1)
                                 
                                 ImageView(
@@ -194,13 +160,7 @@ public struct ComparisonImagesView: View {
                                     label: "Optimized",
                                     zoomLevel: zoomLevel
                                 )
-                                .background(
-                                    if #available(macOS 12.0, *) {
-                                        .regularMaterial
-                                    } else {
-                                        Color(NSColor.controlBackgroundColor)
-                                    }
-                                )
+                                .background(imageBackgroundMaterial)
                                 .clipShape(RoundedRectangle(cornerRadius: 0))
                             }
                         } else {
@@ -210,7 +170,7 @@ public struct ComparisonImagesView: View {
                                     optimizedImage: optimizedImage,
                                     zoomLevel: zoomLevel
                                 )
-                                .background(.regularMaterial)
+                                .background(sliderBackgroundMaterial)
                                 
                                 // Modern info bar
                                 HStack(spacing: 16) {
@@ -236,13 +196,7 @@ public struct ComparisonImagesView: View {
                                 }
                                 .foregroundColor(.primary)
                                 .padding(16)
-                                .background(
-                                    if #available(macOS 12.0, *) {
-                                        .ultraThinMaterial
-                                    } else {
-                                        Color(NSColor.windowBackgroundColor)
-                                    }
-                                )
+                                .background(infoBarMaterial)
                             }
                         }
                     }
@@ -258,13 +212,7 @@ public struct ComparisonImagesView: View {
                         Spacer()
                     }
                     .padding(20)
-                    .background(
-                        if #available(macOS 12.0, *) {
-                            .ultraThinMaterial
-                        } else {
-                            Color(NSColor.windowBackgroundColor)
-                        }
-                    )
+                    .background(historyHeaderMaterial)
                     
                     // List with modern styling
                     ScrollView {
@@ -306,11 +254,7 @@ public struct ComparisonImagesView: View {
                                     }
                                     .padding(12)
                                     .background(
-                                        if #available(macOS 12.0, *) {
-                                            .regularMaterial
-                                        } else {
-                                            Color(NSColor.controlBackgroundColor)
-                                        }, in: RoundedRectangle(cornerRadius: 12)
+                                        RoundedRectangle(cornerRadius: 12).fill(historyItemMaterial)
                                     )
                                     .overlay(
                                         RoundedRectangle(cornerRadius: 12)
@@ -322,13 +266,7 @@ public struct ComparisonImagesView: View {
                         }
                         .padding(16)
                     }
-                    .background(
-                        if #available(macOS 12.0, *) {
-                            .ultraThinMaterial
-                        } else {
-                            Color(NSColor.windowBackgroundColor)
-                        }
-                    )
+                    .background(historyListMaterial)
                 }
                 .frame(width: 280)
             }
@@ -346,5 +284,95 @@ public struct ComparisonImagesView: View {
     
     private func toggleFullscreen() {
         isFullscreen.toggle()
+    }
+    
+    // MARK: - Material Computed Properties
+    
+    private var closeButtonMaterial: AnyShapeStyle {
+        if #available(macOS 12.0, *) {
+            return AnyShapeStyle(Material.ultraThinMaterial)
+        } else {
+            return AnyShapeStyle(Color(NSColor.controlBackgroundColor))
+        }
+    }
+    
+    private var pickerMaterial: AnyShapeStyle {
+        if #available(macOS 12.0, *) {
+            return AnyShapeStyle(Material.regularMaterial)
+        } else {
+            return AnyShapeStyle(Color(NSColor.controlBackgroundColor))
+        }
+    }
+    
+    private var buttonMaterial: AnyShapeStyle {
+        if #available(macOS 12.0, *) {
+            return AnyShapeStyle(Material.ultraThinMaterial)
+        } else {
+            return AnyShapeStyle(Color(NSColor.controlBackgroundColor))
+        }
+    }
+    
+    private var headerMaterial: AnyShapeStyle {
+        if #available(macOS 12.0, *) {
+            return AnyShapeStyle(Material.ultraThinMaterial)
+        } else {
+            return AnyShapeStyle(Color(NSColor.windowBackgroundColor))
+        }
+    }
+    
+    private var imageBackgroundMaterial: AnyShapeStyle {
+        if #available(macOS 12.0, *) {
+            return AnyShapeStyle(Material.regularMaterial)
+        } else {
+            return AnyShapeStyle(Color(NSColor.controlBackgroundColor))
+        }
+    }
+    
+    private var dividerMaterial: AnyShapeStyle {
+        if #available(macOS 12.0, *) {
+            return AnyShapeStyle(Material.ultraThinMaterial)
+        } else {
+            return AnyShapeStyle(Color(NSColor.separatorColor))
+        }
+    }
+    
+    private var sliderBackgroundMaterial: AnyShapeStyle {
+        if #available(macOS 12.0, *) {
+            return AnyShapeStyle(Material.regularMaterial)
+        } else {
+            return AnyShapeStyle(Color(NSColor.controlBackgroundColor))
+        }
+    }
+    
+    private var infoBarMaterial: AnyShapeStyle {
+        if #available(macOS 12.0, *) {
+            return AnyShapeStyle(Material.ultraThinMaterial)
+        } else {
+            return AnyShapeStyle(Color(NSColor.windowBackgroundColor))
+        }
+    }
+    
+    private var historyHeaderMaterial: AnyShapeStyle {
+        if #available(macOS 12.0, *) {
+            return AnyShapeStyle(Material.ultraThinMaterial)
+        } else {
+            return AnyShapeStyle(Color(NSColor.windowBackgroundColor))
+        }
+    }
+    
+    private var historyItemMaterial: AnyShapeStyle {
+        if #available(macOS 12.0, *) {
+            return AnyShapeStyle(Material.regularMaterial)
+        } else {
+            return AnyShapeStyle(Color(NSColor.controlBackgroundColor))
+        }
+    }
+    
+    private var historyListMaterial: AnyShapeStyle {
+        if #available(macOS 12.0, *) {
+            return AnyShapeStyle(Material.ultraThinMaterial)
+        } else {
+            return AnyShapeStyle(Color(NSColor.windowBackgroundColor))
+        }
     }
 } 

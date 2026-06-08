@@ -6,108 +6,196 @@
     "dependencies": "/Users/damienlarquey/ImageBatchWebPConverter/.build/arm64-apple-macosx/debug/ImageBatchWebPConverter.build/App.d",
     "object": "/Users/damienlarquey/ImageBatchWebPConverter/.build/arm64-apple-macosx/debug/ImageBatchWebPConverter.build/App.swift.o",
     "swiftmodule": "/Users/damienlarquey/ImageBatchWebPConverter/.build/arm64-apple-macosx/debug/ImageBatchWebPConverter.build/App~partial.swiftmodule",
-    "swift-dependencies": "/Users/damienlarquey/ImageBatchWebPConverter/.build/arm64-apple-macosx/debug/ImageBatchWebPConverter.build/App.swiftdeps"
+    "swift-dependencies": "/Users/damienlarquey/ImageBatchWebPConverter/.build/arm64-apple-macosx/debug/ImageBatchWebPConverter.build/App.swiftdeps",
+    "diagnostics": "/Users/damienlarquey/ImageBatchWebPConverter/.build/arm64-apple-macosx/debug/ImageBatchWebPConverter.build/App.dia"
   },
   "/Users/damienlarquey/ImageBatchWebPConverter/Sources/ImageBatchWebPConverter/AppDelegate.swift": {
     "dependencies": "/Users/damienlarquey/ImageBatchWebPConverter/.build/arm64-apple-macosx/debug/ImageBatchWebPConverter.build/AppDelegate.d",
     "object": "/Users/damienlarquey/ImageBatchWebPConverter/.build/arm64-apple-macosx/debug/ImageBatchWebPConverter.build/AppDelegate.swift.o",
     "swiftmodule": "/Users/damienlarquey/ImageBatchWebPConverter/.build/arm64-apple-macosx/debug/ImageBatchWebPConverter.build/AppDelegate~partial.swiftmodule",
-    "swift-dependencies": "/Users/damienlarquey/ImageBatchWebPConverter/.build/arm64-apple-macosx/debug/ImageBatchWebPConverter.build/AppDelegate.swiftdeps"
+    "swift-dependencies": "/Users/damienlarquey/ImageBatchWebPConverter/.build/arm64-apple-macosx/debug/ImageBatchWebPConverter.build/AppDelegate.swiftdeps",
+    "diagnostics": "/Users/damienlarquey/ImageBatchWebPConverter/.build/arm64-apple-macosx/debug/ImageBatchWebPConverter.build/AppDelegate.dia"
   },
   "/Users/damienlarquey/ImageBatchWebPConverter/Sources/ImageBatchWebPConverter/Comparison/ComparisonImagesView.swift": {
     "dependencies": "/Users/damienlarquey/ImageBatchWebPConverter/.build/arm64-apple-macosx/debug/ImageBatchWebPConverter.build/ComparisonImagesView.d",
     "object": "/Users/damienlarquey/ImageBatchWebPConverter/.build/arm64-apple-macosx/debug/ImageBatchWebPConverter.build/ComparisonImagesView.swift.o",
     "swiftmodule": "/Users/damienlarquey/ImageBatchWebPConverter/.build/arm64-apple-macosx/debug/ImageBatchWebPConverter.build/ComparisonImagesView~partial.swiftmodule",
-    "swift-dependencies": "/Users/damienlarquey/ImageBatchWebPConverter/.build/arm64-apple-macosx/debug/ImageBatchWebPConverter.build/ComparisonImagesView.swiftdeps"
+    "swift-dependencies": "/Users/damienlarquey/ImageBatchWebPConverter/.build/arm64-apple-macosx/debug/ImageBatchWebPConverter.build/ComparisonImagesView.swiftdeps",
+    "diagnostics": "/Users/damienlarquey/ImageBatchWebPConverter/.build/arm64-apple-macosx/debug/ImageBatchWebPConverter.build/ComparisonImagesView.dia"
   },
   "/Users/damienlarquey/ImageBatchWebPConverter/Sources/ImageBatchWebPConverter/Comparison/ComparisonToolbar.swift": {
     "dependencies": "/Users/damienlarquey/ImageBatchWebPConverter/.build/arm64-apple-macosx/debug/ImageBatchWebPConverter.build/ComparisonToolbar.d",
     "object": "/Users/damienlarquey/ImageBatchWebPConverter/.build/arm64-apple-macosx/debug/ImageBatchWebPConverter.build/ComparisonToolbar.swift.o",
     "swiftmodule": "/Users/damienlarquey/ImageBatchWebPConverter/.build/arm64-apple-macosx/debug/ImageBatchWebPConverter.build/ComparisonToolbar~partial.swiftmodule",
-    "swift-dependencies": "/Users/damienlarquey/ImageBatchWebPConverter/.build/arm64-apple-macosx/debug/ImageBatchWebPConverter.build/ComparisonToolbar.swiftdeps"
+    "swift-dependencies": "/Users/damienlarquey/ImageBatchWebPConverter/.build/arm64-apple-macosx/debug/ImageBatchWebPConverter.build/ComparisonToolbar.swiftdeps",
+    "diagnostics": "/Users/damienlarquey/ImageBatchWebPConverter/.build/arm64-apple-macosx/debug/ImageBatchWebPConverter.build/ComparisonToolbar.dia"
   },
   "/Users/damienlarquey/ImageBatchWebPConverter/Sources/ImageBatchWebPConverter/Comparison/ImageComparisonView.swift": {
     "dependencies": "/Users/damienlarquey/ImageBatchWebPConverter/.build/arm64-apple-macosx/debug/ImageBatchWebPConverter.build/ImageComparisonView.d",
     "object": "/Users/damienlarquey/ImageBatchWebPConverter/.build/arm64-apple-macosx/debug/ImageBatchWebPConverter.build/ImageComparisonView.swift.o",
     "swiftmodule": "/Users/damienlarquey/ImageBatchWebPConverter/.build/arm64-apple-macosx/debug/ImageBatchWebPConverter.build/ImageComparisonView~partial.swiftmodule",
-    "swift-dependencies": "/Users/damienlarquey/ImageBatchWebPConverter/.build/arm64-apple-macosx/debug/ImageBatchWebPConverter.build/ImageComparisonView.swiftdeps"
+    "swift-dependencies": "/Users/damienlarquey/ImageBatchWebPConverter/.build/arm64-apple-macosx/debug/ImageBatchWebPConverter.build/ImageComparisonView.swiftdeps",
+    "diagnostics": "/Users/damienlarquey/ImageBatchWebPConverter/.build/arm64-apple-macosx/debug/ImageBatchWebPConverter.build/ImageComparisonView.dia"
   },
   "/Users/damienlarquey/ImageBatchWebPConverter/Sources/ImageBatchWebPConverter/Statistics/EnhancedStatisticsPanel.swift": {
     "dependencies": "/Users/damienlarquey/ImageBatchWebPConverter/.build/arm64-apple-macosx/debug/ImageBatchWebPConverter.build/EnhancedStatisticsPanel.d",
     "object": "/Users/damienlarquey/ImageBatchWebPConverter/.build/arm64-apple-macosx/debug/ImageBatchWebPConverter.build/EnhancedStatisticsPanel.swift.o",
     "swiftmodule": "/Users/damienlarquey/ImageBatchWebPConverter/.build/arm64-apple-macosx/debug/ImageBatchWebPConverter.build/EnhancedStatisticsPanel~partial.swiftmodule",
-    "swift-dependencies": "/Users/damienlarquey/ImageBatchWebPConverter/.build/arm64-apple-macosx/debug/ImageBatchWebPConverter.build/EnhancedStatisticsPanel.swiftdeps"
+    "swift-dependencies": "/Users/damienlarquey/ImageBatchWebPConverter/.build/arm64-apple-macosx/debug/ImageBatchWebPConverter.build/EnhancedStatisticsPanel.swiftdeps",
+    "diagnostics": "/Users/damienlarquey/ImageBatchWebPConverter/.build/arm64-apple-macosx/debug/ImageBatchWebPConverter.build/EnhancedStatisticsPanel.dia"
+  },
+  "/Users/damienlarquey/ImageBatchWebPConverter/Sources/ImageBatchWebPConverter/Views/AIOptimizationPanelView.swift": {
+    "dependencies": "/Users/damienlarquey/ImageBatchWebPConverter/.build/arm64-apple-macosx/debug/ImageBatchWebPConverter.build/AIOptimizationPanelView.d",
+    "object": "/Users/damienlarquey/ImageBatchWebPConverter/.build/arm64-apple-macosx/debug/ImageBatchWebPConverter.build/AIOptimizationPanelView.swift.o",
+    "swiftmodule": "/Users/damienlarquey/ImageBatchWebPConverter/.build/arm64-apple-macosx/debug/ImageBatchWebPConverter.build/AIOptimizationPanelView~partial.swiftmodule",
+    "swift-dependencies": "/Users/damienlarquey/ImageBatchWebPConverter/.build/arm64-apple-macosx/debug/ImageBatchWebPConverter.build/AIOptimizationPanelView.swiftdeps",
+    "diagnostics": "/Users/damienlarquey/ImageBatchWebPConverter/.build/arm64-apple-macosx/debug/ImageBatchWebPConverter.build/AIOptimizationPanelView.dia"
+  },
+  "/Users/damienlarquey/ImageBatchWebPConverter/Sources/ImageBatchWebPConverter/Views/ActionAreaView.swift": {
+    "dependencies": "/Users/damienlarquey/ImageBatchWebPConverter/.build/arm64-apple-macosx/debug/ImageBatchWebPConverter.build/ActionAreaView.d",
+    "object": "/Users/damienlarquey/ImageBatchWebPConverter/.build/arm64-apple-macosx/debug/ImageBatchWebPConverter.build/ActionAreaView.swift.o",
+    "swiftmodule": "/Users/damienlarquey/ImageBatchWebPConverter/.build/arm64-apple-macosx/debug/ImageBatchWebPConverter.build/ActionAreaView~partial.swiftmodule",
+    "swift-dependencies": "/Users/damienlarquey/ImageBatchWebPConverter/.build/arm64-apple-macosx/debug/ImageBatchWebPConverter.build/ActionAreaView.swiftdeps",
+    "diagnostics": "/Users/damienlarquey/ImageBatchWebPConverter/.build/arm64-apple-macosx/debug/ImageBatchWebPConverter.build/ActionAreaView.dia"
   },
   "/Users/damienlarquey/ImageBatchWebPConverter/Sources/ImageBatchWebPConverter/Views/AnalysisVisualizerView.swift": {
     "dependencies": "/Users/damienlarquey/ImageBatchWebPConverter/.build/arm64-apple-macosx/debug/ImageBatchWebPConverter.build/AnalysisVisualizerView.d",
     "object": "/Users/damienlarquey/ImageBatchWebPConverter/.build/arm64-apple-macosx/debug/ImageBatchWebPConverter.build/AnalysisVisualizerView.swift.o",
     "swiftmodule": "/Users/damienlarquey/ImageBatchWebPConverter/.build/arm64-apple-macosx/debug/ImageBatchWebPConverter.build/AnalysisVisualizerView~partial.swiftmodule",
-    "swift-dependencies": "/Users/damienlarquey/ImageBatchWebPConverter/.build/arm64-apple-macosx/debug/ImageBatchWebPConverter.build/AnalysisVisualizerView.swiftdeps"
+    "swift-dependencies": "/Users/damienlarquey/ImageBatchWebPConverter/.build/arm64-apple-macosx/debug/ImageBatchWebPConverter.build/AnalysisVisualizerView.swiftdeps",
+    "diagnostics": "/Users/damienlarquey/ImageBatchWebPConverter/.build/arm64-apple-macosx/debug/ImageBatchWebPConverter.build/AnalysisVisualizerView.dia"
   },
   "/Users/damienlarquey/ImageBatchWebPConverter/Sources/ImageBatchWebPConverter/Views/AppMenu.swift": {
     "dependencies": "/Users/damienlarquey/ImageBatchWebPConverter/.build/arm64-apple-macosx/debug/ImageBatchWebPConverter.build/AppMenu.d",
     "object": "/Users/damienlarquey/ImageBatchWebPConverter/.build/arm64-apple-macosx/debug/ImageBatchWebPConverter.build/AppMenu.swift.o",
     "swiftmodule": "/Users/damienlarquey/ImageBatchWebPConverter/.build/arm64-apple-macosx/debug/ImageBatchWebPConverter.build/AppMenu~partial.swiftmodule",
-    "swift-dependencies": "/Users/damienlarquey/ImageBatchWebPConverter/.build/arm64-apple-macosx/debug/ImageBatchWebPConverter.build/AppMenu.swiftdeps"
+    "swift-dependencies": "/Users/damienlarquey/ImageBatchWebPConverter/.build/arm64-apple-macosx/debug/ImageBatchWebPConverter.build/AppMenu.swiftdeps",
+    "diagnostics": "/Users/damienlarquey/ImageBatchWebPConverter/.build/arm64-apple-macosx/debug/ImageBatchWebPConverter.build/AppMenu.dia"
   },
   "/Users/damienlarquey/ImageBatchWebPConverter/Sources/ImageBatchWebPConverter/Views/ContentView.swift": {
     "dependencies": "/Users/damienlarquey/ImageBatchWebPConverter/.build/arm64-apple-macosx/debug/ImageBatchWebPConverter.build/ContentView.d",
     "object": "/Users/damienlarquey/ImageBatchWebPConverter/.build/arm64-apple-macosx/debug/ImageBatchWebPConverter.build/ContentView.swift.o",
     "swiftmodule": "/Users/damienlarquey/ImageBatchWebPConverter/.build/arm64-apple-macosx/debug/ImageBatchWebPConverter.build/ContentView~partial.swiftmodule",
-    "swift-dependencies": "/Users/damienlarquey/ImageBatchWebPConverter/.build/arm64-apple-macosx/debug/ImageBatchWebPConverter.build/ContentView.swiftdeps"
+    "swift-dependencies": "/Users/damienlarquey/ImageBatchWebPConverter/.build/arm64-apple-macosx/debug/ImageBatchWebPConverter.build/ContentView.swiftdeps",
+    "diagnostics": "/Users/damienlarquey/ImageBatchWebPConverter/.build/arm64-apple-macosx/debug/ImageBatchWebPConverter.build/ContentView.dia"
   },
   "/Users/damienlarquey/ImageBatchWebPConverter/Sources/ImageBatchWebPConverter/Views/DragDropView.swift": {
     "dependencies": "/Users/damienlarquey/ImageBatchWebPConverter/.build/arm64-apple-macosx/debug/ImageBatchWebPConverter.build/DragDropView.d",
     "object": "/Users/damienlarquey/ImageBatchWebPConverter/.build/arm64-apple-macosx/debug/ImageBatchWebPConverter.build/DragDropView.swift.o",
     "swiftmodule": "/Users/damienlarquey/ImageBatchWebPConverter/.build/arm64-apple-macosx/debug/ImageBatchWebPConverter.build/DragDropView~partial.swiftmodule",
-    "swift-dependencies": "/Users/damienlarquey/ImageBatchWebPConverter/.build/arm64-apple-macosx/debug/ImageBatchWebPConverter.build/DragDropView.swiftdeps"
+    "swift-dependencies": "/Users/damienlarquey/ImageBatchWebPConverter/.build/arm64-apple-macosx/debug/ImageBatchWebPConverter.build/DragDropView.swiftdeps",
+    "diagnostics": "/Users/damienlarquey/ImageBatchWebPConverter/.build/arm64-apple-macosx/debug/ImageBatchWebPConverter.build/DragDropView.dia"
   },
   "/Users/damienlarquey/ImageBatchWebPConverter/Sources/ImageBatchWebPConverter/Views/EnhancedProgressView.swift": {
     "dependencies": "/Users/damienlarquey/ImageBatchWebPConverter/.build/arm64-apple-macosx/debug/ImageBatchWebPConverter.build/EnhancedProgressView.d",
     "object": "/Users/damienlarquey/ImageBatchWebPConverter/.build/arm64-apple-macosx/debug/ImageBatchWebPConverter.build/EnhancedProgressView.swift.o",
     "swiftmodule": "/Users/damienlarquey/ImageBatchWebPConverter/.build/arm64-apple-macosx/debug/ImageBatchWebPConverter.build/EnhancedProgressView~partial.swiftmodule",
-    "swift-dependencies": "/Users/damienlarquey/ImageBatchWebPConverter/.build/arm64-apple-macosx/debug/ImageBatchWebPConverter.build/EnhancedProgressView.swiftdeps"
+    "swift-dependencies": "/Users/damienlarquey/ImageBatchWebPConverter/.build/arm64-apple-macosx/debug/ImageBatchWebPConverter.build/EnhancedProgressView.swiftdeps",
+    "diagnostics": "/Users/damienlarquey/ImageBatchWebPConverter/.build/arm64-apple-macosx/debug/ImageBatchWebPConverter.build/EnhancedProgressView.dia"
+  },
+  "/Users/damienlarquey/ImageBatchWebPConverter/Sources/ImageBatchWebPConverter/Views/HeroInterfaceView.swift": {
+    "dependencies": "/Users/damienlarquey/ImageBatchWebPConverter/.build/arm64-apple-macosx/debug/ImageBatchWebPConverter.build/HeroInterfaceView.d",
+    "object": "/Users/damienlarquey/ImageBatchWebPConverter/.build/arm64-apple-macosx/debug/ImageBatchWebPConverter.build/HeroInterfaceView.swift.o",
+    "swiftmodule": "/Users/damienlarquey/ImageBatchWebPConverter/.build/arm64-apple-macosx/debug/ImageBatchWebPConverter.build/HeroInterfaceView~partial.swiftmodule",
+    "swift-dependencies": "/Users/damienlarquey/ImageBatchWebPConverter/.build/arm64-apple-macosx/debug/ImageBatchWebPConverter.build/HeroInterfaceView.swiftdeps",
+    "diagnostics": "/Users/damienlarquey/ImageBatchWebPConverter/.build/arm64-apple-macosx/debug/ImageBatchWebPConverter.build/HeroInterfaceView.dia"
+  },
+  "/Users/damienlarquey/ImageBatchWebPConverter/Sources/ImageBatchWebPConverter/Views/HistoryPanelView.swift": {
+    "dependencies": "/Users/damienlarquey/ImageBatchWebPConverter/.build/arm64-apple-macosx/debug/ImageBatchWebPConverter.build/HistoryPanelView.d",
+    "object": "/Users/damienlarquey/ImageBatchWebPConverter/.build/arm64-apple-macosx/debug/ImageBatchWebPConverter.build/HistoryPanelView.swift.o",
+    "swiftmodule": "/Users/damienlarquey/ImageBatchWebPConverter/.build/arm64-apple-macosx/debug/ImageBatchWebPConverter.build/HistoryPanelView~partial.swiftmodule",
+    "swift-dependencies": "/Users/damienlarquey/ImageBatchWebPConverter/.build/arm64-apple-macosx/debug/ImageBatchWebPConverter.build/HistoryPanelView.swiftdeps",
+    "diagnostics": "/Users/damienlarquey/ImageBatchWebPConverter/.build/arm64-apple-macosx/debug/ImageBatchWebPConverter.build/HistoryPanelView.dia"
+  },
+  "/Users/damienlarquey/ImageBatchWebPConverter/Sources/ImageBatchWebPConverter/Views/LicenseSheetView.swift": {
+    "dependencies": "/Users/damienlarquey/ImageBatchWebPConverter/.build/arm64-apple-macosx/debug/ImageBatchWebPConverter.build/LicenseSheetView.d",
+    "object": "/Users/damienlarquey/ImageBatchWebPConverter/.build/arm64-apple-macosx/debug/ImageBatchWebPConverter.build/LicenseSheetView.swift.o",
+    "swiftmodule": "/Users/damienlarquey/ImageBatchWebPConverter/.build/arm64-apple-macosx/debug/ImageBatchWebPConverter.build/LicenseSheetView~partial.swiftmodule",
+    "swift-dependencies": "/Users/damienlarquey/ImageBatchWebPConverter/.build/arm64-apple-macosx/debug/ImageBatchWebPConverter.build/LicenseSheetView.swiftdeps",
+    "diagnostics": "/Users/damienlarquey/ImageBatchWebPConverter/.build/arm64-apple-macosx/debug/ImageBatchWebPConverter.build/LicenseSheetView.dia"
   },
   "/Users/damienlarquey/ImageBatchWebPConverter/Sources/ImageBatchWebPConverter/Views/OnboardingView.swift": {
     "dependencies": "/Users/damienlarquey/ImageBatchWebPConverter/.build/arm64-apple-macosx/debug/ImageBatchWebPConverter.build/OnboardingView.d",
     "object": "/Users/damienlarquey/ImageBatchWebPConverter/.build/arm64-apple-macosx/debug/ImageBatchWebPConverter.build/OnboardingView.swift.o",
     "swiftmodule": "/Users/damienlarquey/ImageBatchWebPConverter/.build/arm64-apple-macosx/debug/ImageBatchWebPConverter.build/OnboardingView~partial.swiftmodule",
-    "swift-dependencies": "/Users/damienlarquey/ImageBatchWebPConverter/.build/arm64-apple-macosx/debug/ImageBatchWebPConverter.build/OnboardingView.swiftdeps"
+    "swift-dependencies": "/Users/damienlarquey/ImageBatchWebPConverter/.build/arm64-apple-macosx/debug/ImageBatchWebPConverter.build/OnboardingView.swiftdeps",
+    "diagnostics": "/Users/damienlarquey/ImageBatchWebPConverter/.build/arm64-apple-macosx/debug/ImageBatchWebPConverter.build/OnboardingView.dia"
+  },
+  "/Users/damienlarquey/ImageBatchWebPConverter/Sources/ImageBatchWebPConverter/Views/OutputSettingsView.swift": {
+    "dependencies": "/Users/damienlarquey/ImageBatchWebPConverter/.build/arm64-apple-macosx/debug/ImageBatchWebPConverter.build/OutputSettingsView.d",
+    "object": "/Users/damienlarquey/ImageBatchWebPConverter/.build/arm64-apple-macosx/debug/ImageBatchWebPConverter.build/OutputSettingsView.swift.o",
+    "swiftmodule": "/Users/damienlarquey/ImageBatchWebPConverter/.build/arm64-apple-macosx/debug/ImageBatchWebPConverter.build/OutputSettingsView~partial.swiftmodule",
+    "swift-dependencies": "/Users/damienlarquey/ImageBatchWebPConverter/.build/arm64-apple-macosx/debug/ImageBatchWebPConverter.build/OutputSettingsView.swiftdeps",
+    "diagnostics": "/Users/damienlarquey/ImageBatchWebPConverter/.build/arm64-apple-macosx/debug/ImageBatchWebPConverter.build/OutputSettingsView.dia"
+  },
+  "/Users/damienlarquey/ImageBatchWebPConverter/Sources/ImageBatchWebPConverter/Views/PremiumStyle.swift": {
+    "dependencies": "/Users/damienlarquey/ImageBatchWebPConverter/.build/arm64-apple-macosx/debug/ImageBatchWebPConverter.build/PremiumStyle.d",
+    "object": "/Users/damienlarquey/ImageBatchWebPConverter/.build/arm64-apple-macosx/debug/ImageBatchWebPConverter.build/PremiumStyle.swift.o",
+    "swiftmodule": "/Users/damienlarquey/ImageBatchWebPConverter/.build/arm64-apple-macosx/debug/ImageBatchWebPConverter.build/PremiumStyle~partial.swiftmodule",
+    "swift-dependencies": "/Users/damienlarquey/ImageBatchWebPConverter/.build/arm64-apple-macosx/debug/ImageBatchWebPConverter.build/PremiumStyle.swiftdeps",
+    "diagnostics": "/Users/damienlarquey/ImageBatchWebPConverter/.build/arm64-apple-macosx/debug/ImageBatchWebPConverter.build/PremiumStyle.dia"
   },
   "/Users/damienlarquey/ImageBatchWebPConverter/Sources/ImageBatchWebPConverter/Views/PresetsManager.swift": {
     "dependencies": "/Users/damienlarquey/ImageBatchWebPConverter/.build/arm64-apple-macosx/debug/ImageBatchWebPConverter.build/PresetsManager.d",
     "object": "/Users/damienlarquey/ImageBatchWebPConverter/.build/arm64-apple-macosx/debug/ImageBatchWebPConverter.build/PresetsManager.swift.o",
     "swiftmodule": "/Users/damienlarquey/ImageBatchWebPConverter/.build/arm64-apple-macosx/debug/ImageBatchWebPConverter.build/PresetsManager~partial.swiftmodule",
-    "swift-dependencies": "/Users/damienlarquey/ImageBatchWebPConverter/.build/arm64-apple-macosx/debug/ImageBatchWebPConverter.build/PresetsManager.swiftdeps"
+    "swift-dependencies": "/Users/damienlarquey/ImageBatchWebPConverter/.build/arm64-apple-macosx/debug/ImageBatchWebPConverter.build/PresetsManager.swiftdeps",
+    "diagnostics": "/Users/damienlarquey/ImageBatchWebPConverter/.build/arm64-apple-macosx/debug/ImageBatchWebPConverter.build/PresetsManager.dia"
+  },
+  "/Users/damienlarquey/ImageBatchWebPConverter/Sources/ImageBatchWebPConverter/Views/ProcessingInterfaceView.swift": {
+    "dependencies": "/Users/damienlarquey/ImageBatchWebPConverter/.build/arm64-apple-macosx/debug/ImageBatchWebPConverter.build/ProcessingInterfaceView.d",
+    "object": "/Users/damienlarquey/ImageBatchWebPConverter/.build/arm64-apple-macosx/debug/ImageBatchWebPConverter.build/ProcessingInterfaceView.swift.o",
+    "swiftmodule": "/Users/damienlarquey/ImageBatchWebPConverter/.build/arm64-apple-macosx/debug/ImageBatchWebPConverter.build/ProcessingInterfaceView~partial.swiftmodule",
+    "swift-dependencies": "/Users/damienlarquey/ImageBatchWebPConverter/.build/arm64-apple-macosx/debug/ImageBatchWebPConverter.build/ProcessingInterfaceView.swiftdeps",
+    "diagnostics": "/Users/damienlarquey/ImageBatchWebPConverter/.build/arm64-apple-macosx/debug/ImageBatchWebPConverter.build/ProcessingInterfaceView.dia"
+  },
+  "/Users/damienlarquey/ImageBatchWebPConverter/Sources/ImageBatchWebPConverter/Views/ProcessingLogView.swift": {
+    "dependencies": "/Users/damienlarquey/ImageBatchWebPConverter/.build/arm64-apple-macosx/debug/ImageBatchWebPConverter.build/ProcessingLogView.d",
+    "object": "/Users/damienlarquey/ImageBatchWebPConverter/.build/arm64-apple-macosx/debug/ImageBatchWebPConverter.build/ProcessingLogView.swift.o",
+    "swiftmodule": "/Users/damienlarquey/ImageBatchWebPConverter/.build/arm64-apple-macosx/debug/ImageBatchWebPConverter.build/ProcessingLogView~partial.swiftmodule",
+    "swift-dependencies": "/Users/damienlarquey/ImageBatchWebPConverter/.build/arm64-apple-macosx/debug/ImageBatchWebPConverter.build/ProcessingLogView.swiftdeps",
+    "diagnostics": "/Users/damienlarquey/ImageBatchWebPConverter/.build/arm64-apple-macosx/debug/ImageBatchWebPConverter.build/ProcessingLogView.dia"
   },
   "/Users/damienlarquey/ImageBatchWebPConverter/Sources/ImageBatchWebPConverter/Views/QuickActionsBar.swift": {
     "dependencies": "/Users/damienlarquey/ImageBatchWebPConverter/.build/arm64-apple-macosx/debug/ImageBatchWebPConverter.build/QuickActionsBar.d",
     "object": "/Users/damienlarquey/ImageBatchWebPConverter/.build/arm64-apple-macosx/debug/ImageBatchWebPConverter.build/QuickActionsBar.swift.o",
     "swiftmodule": "/Users/damienlarquey/ImageBatchWebPConverter/.build/arm64-apple-macosx/debug/ImageBatchWebPConverter.build/QuickActionsBar~partial.swiftmodule",
-    "swift-dependencies": "/Users/damienlarquey/ImageBatchWebPConverter/.build/arm64-apple-macosx/debug/ImageBatchWebPConverter.build/QuickActionsBar.swiftdeps"
+    "swift-dependencies": "/Users/damienlarquey/ImageBatchWebPConverter/.build/arm64-apple-macosx/debug/ImageBatchWebPConverter.build/QuickActionsBar.swiftdeps",
+    "diagnostics": "/Users/damienlarquey/ImageBatchWebPConverter/.build/arm64-apple-macosx/debug/ImageBatchWebPConverter.build/QuickActionsBar.dia"
+  },
+  "/Users/damienlarquey/ImageBatchWebPConverter/Sources/ImageBatchWebPConverter/Views/SelectedFilesHeaderView.swift": {
+    "dependencies": "/Users/damienlarquey/ImageBatchWebPConverter/.build/arm64-apple-macosx/debug/ImageBatchWebPConverter.build/SelectedFilesHeaderView.d",
+    "object": "/Users/damienlarquey/ImageBatchWebPConverter/.build/arm64-apple-macosx/debug/ImageBatchWebPConverter.build/SelectedFilesHeaderView.swift.o",
+    "swiftmodule": "/Users/damienlarquey/ImageBatchWebPConverter/.build/arm64-apple-macosx/debug/ImageBatchWebPConverter.build/SelectedFilesHeaderView~partial.swiftmodule",
+    "swift-dependencies": "/Users/damienlarquey/ImageBatchWebPConverter/.build/arm64-apple-macosx/debug/ImageBatchWebPConverter.build/SelectedFilesHeaderView.swiftdeps",
+    "diagnostics": "/Users/damienlarquey/ImageBatchWebPConverter/.build/arm64-apple-macosx/debug/ImageBatchWebPConverter.build/SelectedFilesHeaderView.dia"
   },
   "/Users/damienlarquey/ImageBatchWebPConverter/Sources/ImageBatchWebPConverter/Views/SmartOptimizationView.swift": {
     "dependencies": "/Users/damienlarquey/ImageBatchWebPConverter/.build/arm64-apple-macosx/debug/ImageBatchWebPConverter.build/SmartOptimizationView.d",
     "object": "/Users/damienlarquey/ImageBatchWebPConverter/.build/arm64-apple-macosx/debug/ImageBatchWebPConverter.build/SmartOptimizationView.swift.o",
     "swiftmodule": "/Users/damienlarquey/ImageBatchWebPConverter/.build/arm64-apple-macosx/debug/ImageBatchWebPConverter.build/SmartOptimizationView~partial.swiftmodule",
-    "swift-dependencies": "/Users/damienlarquey/ImageBatchWebPConverter/.build/arm64-apple-macosx/debug/ImageBatchWebPConverter.build/SmartOptimizationView.swiftdeps"
+    "swift-dependencies": "/Users/damienlarquey/ImageBatchWebPConverter/.build/arm64-apple-macosx/debug/ImageBatchWebPConverter.build/SmartOptimizationView.swiftdeps",
+    "diagnostics": "/Users/damienlarquey/ImageBatchWebPConverter/.build/arm64-apple-macosx/debug/ImageBatchWebPConverter.build/SmartOptimizationView.dia"
   },
   "/Users/damienlarquey/ImageBatchWebPConverter/Sources/ImageBatchWebPConverter/Views/SuccessPopup.swift": {
     "dependencies": "/Users/damienlarquey/ImageBatchWebPConverter/.build/arm64-apple-macosx/debug/ImageBatchWebPConverter.build/SuccessPopup.d",
     "object": "/Users/damienlarquey/ImageBatchWebPConverter/.build/arm64-apple-macosx/debug/ImageBatchWebPConverter.build/SuccessPopup.swift.o",
     "swiftmodule": "/Users/damienlarquey/ImageBatchWebPConverter/.build/arm64-apple-macosx/debug/ImageBatchWebPConverter.build/SuccessPopup~partial.swiftmodule",
-    "swift-dependencies": "/Users/damienlarquey/ImageBatchWebPConverter/.build/arm64-apple-macosx/debug/ImageBatchWebPConverter.build/SuccessPopup.swiftdeps"
+    "swift-dependencies": "/Users/damienlarquey/ImageBatchWebPConverter/.build/arm64-apple-macosx/debug/ImageBatchWebPConverter.build/SuccessPopup.swiftdeps",
+    "diagnostics": "/Users/damienlarquey/ImageBatchWebPConverter/.build/arm64-apple-macosx/debug/ImageBatchWebPConverter.build/SuccessPopup.dia"
   },
   "/Users/damienlarquey/ImageBatchWebPConverter/Sources/ImageBatchWebPConverter/Views/SupportingViews.swift": {
     "dependencies": "/Users/damienlarquey/ImageBatchWebPConverter/.build/arm64-apple-macosx/debug/ImageBatchWebPConverter.build/SupportingViews.d",
     "object": "/Users/damienlarquey/ImageBatchWebPConverter/.build/arm64-apple-macosx/debug/ImageBatchWebPConverter.build/SupportingViews.swift.o",
     "swiftmodule": "/Users/damienlarquey/ImageBatchWebPConverter/.build/arm64-apple-macosx/debug/ImageBatchWebPConverter.build/SupportingViews~partial.swiftmodule",
-    "swift-dependencies": "/Users/damienlarquey/ImageBatchWebPConverter/.build/arm64-apple-macosx/debug/ImageBatchWebPConverter.build/SupportingViews.swiftdeps"
+    "swift-dependencies": "/Users/damienlarquey/ImageBatchWebPConverter/.build/arm64-apple-macosx/debug/ImageBatchWebPConverter.build/SupportingViews.swiftdeps",
+    "diagnostics": "/Users/damienlarquey/ImageBatchWebPConverter/.build/arm64-apple-macosx/debug/ImageBatchWebPConverter.build/SupportingViews.dia"
   },
   "/Users/damienlarquey/ImageBatchWebPConverter/.build/arm64-apple-macosx/debug/ImageBatchWebPConverter.build/DerivedSources/resource_bundle_accessor.swift": {
     "dependencies": "/Users/damienlarquey/ImageBatchWebPConverter/.build/arm64-apple-macosx/debug/ImageBatchWebPConverter.build/resource_bundle_accessor.d",
     "object": "/Users/damienlarquey/ImageBatchWebPConverter/.build/arm64-apple-macosx/debug/ImageBatchWebPConverter.build/resource_bundle_accessor.swift.o",
     "swiftmodule": "/Users/damienlarquey/ImageBatchWebPConverter/.build/arm64-apple-macosx/debug/ImageBatchWebPConverter.build/resource_bundle_accessor~partial.swiftmodule",
-    "swift-dependencies": "/Users/damienlarquey/ImageBatchWebPConverter/.build/arm64-apple-macosx/debug/ImageBatchWebPConverter.build/resource_bundle_accessor.swiftdeps"
+    "swift-dependencies": "/Users/damienlarquey/ImageBatchWebPConverter/.build/arm64-apple-macosx/debug/ImageBatchWebPConverter.build/resource_bundle_accessor.swiftdeps",
+    "diagnostics": "/Users/damienlarquey/ImageBatchWebPConverter/.build/arm64-apple-macosx/debug/ImageBatchWebPConverter.build/resource_bundle_accessor.dia"
   }
 }

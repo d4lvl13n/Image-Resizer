@@ -16,9 +16,12 @@ public struct ColorAnalyzer {
             
             let width = image.width
             let height = image.height
+            let bytesPerPixel = max(image.bitsPerPixel / 8, 0)
+            let bytesPerRow = image.bytesPerRow
             let totalPixels = Double(width * height)
             
-            guard let data = image.dataProvider?.data,
+            guard totalPixels > 0,
+                  let data = image.dataProvider?.data,
                   let ptr = CFDataGetBytePtr(data) else {
                 self.red = red
                 self.green = green
@@ -26,8 +29,13 @@ public struct ColorAnalyzer {
                 return
             }
             
-            let bytesPerPixel = 4
-            let bytesPerRow = bytesPerPixel * width
+            let expectedLength = bytesPerRow * height
+            if bytesPerPixel < 3 || CFDataGetLength(data) < expectedLength {
+                self.red = red
+                self.green = green
+                self.blue = blue
+                return
+            }
             
             for y in 0..<height {
                 for x in 0..<width {

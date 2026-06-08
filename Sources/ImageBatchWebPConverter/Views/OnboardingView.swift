@@ -7,27 +7,27 @@ struct OnboardingView: View {
     let onboardingSteps = [
         OnboardingStep(
             image: "photo.stack.fill",
-            title: "Welcome to WebP Converter",
-            description: "The smartest way to optimize your images for the web",
-            color: .blue
+            title: "Welcome to WebP Optimizer",
+            description: "Fast, local batch conversion built for modern delivery.",
+            color: PremiumStyle.accent
         ),
         OnboardingStep(
             image: "sparkles",
-            title: "AI-Powered Optimization",
-            description: "Our smart algorithm analyzes each image to find the perfect balance between quality and file size",
-            color: .purple
+            title: "Smart Compression",
+            description: "On-device analysis finds the best balance of quality and size. Nothing is uploaded.",
+            color: PremiumStyle.accent
         ),
         OnboardingStep(
             image: "speedometer",
             title: "Files or Folders",
-            description: "Drop individual files or entire folders - choose exactly what you want to convert",
-            color: .orange
+            description: "Drop individual images or entire folders in one step.",
+            color: PremiumStyle.accent
         ),
         OnboardingStep(
             image: "arrow.left.arrow.right",
             title: "Compare Results",
-            description: "See side-by-side comparisons to ensure perfect quality",
-            color: .green
+            description: "Check side-by-side results before sharing.",
+            color: PremiumStyle.accent
         )
     ]
     
@@ -48,7 +48,7 @@ struct OnboardingView: View {
             HStack(spacing: 8) {
                 ForEach(0..<onboardingSteps.count, id: \.self) { index in
                     Capsule()
-                        .fill(index <= currentStep ? Color.accentColor : Color.gray.opacity(0.3))
+                        .fill(index <= currentStep ? PremiumStyle.accent : Color.gray.opacity(0.3))
                         .frame(height: 4)
                         .animation(.easeInOut, value: currentStep)
                 }
@@ -96,7 +96,7 @@ struct OnboardingView: View {
             .padding(30)
         }
         .frame(width: 600, height: 500)
-        .background(Color(NSColor.windowBackgroundColor))
+        .background(PremiumStyle.backgroundGradient)
     }
 }
 
@@ -128,13 +128,12 @@ struct OnboardingStepView: View {
             
             // Title
             Text(step.title)
-                .font(.largeTitle)
-                .fontWeight(.bold)
+                .font(.system(size: 28, weight: .semibold, design: .rounded))
                 .multilineTextAlignment(.center)
             
             // Description
             Text(step.description)
-                .font(.title3)
+                .font(.system(size: 16, weight: .regular, design: .rounded))
                 .foregroundColor(.secondary)
                 .multilineTextAlignment(.center)
                 .frame(maxWidth: 400)
